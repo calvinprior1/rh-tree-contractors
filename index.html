@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RH Tree Contractors</title>
+<link rel="icon" href="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e8ae1f13fb494dfef2c2db_output.png">
+<meta name="description" content="Tree surgeons in Inverness covering the Highlands. Felling, dismantling, pruning, hedges, clearance and fencing. NPTC qualified, insured to £10 million.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Plan: the page is a climb down one tree. Four zones (sky, canopy, stem, ground) recolour everything as you descend, and each zone is the inverse of its neighbour. One variable family: tall condensed Archivo stands like trunks, wide Archivo carries the notes. A 45 degree felling notch is the only shape motif. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#E3E8E2}@property --fg{syntax:'<color>';inherits:true;initial-value:#12332A}@property --dim{syntax:'<color>';inherits:true;initial-value:#4C6158}@property --mark{syntax:'<color>';inherits:true;initial-value:#187A3A}@property --cta{syntax:'<color>';inherits:true;initial-value:#187A3A}@property --ink{syntax:'<color>';inherits:true;initial-value:#F4F8F1}@property --card{syntax:'<color>';inherits:true;initial-value:#EEF2EC}@property --line{syntax:'<color>';inherits:true;initial-value:rgba(18,51,42,.2)}
+:root{--mist:#E3E8E2;--pine:#12332A;--sap:#E6CF9F;--peat:#2E2117;--leaf:#86D95A;--fern:#187A3A;--bg:var(--mist);--fg:var(--pine);--dim:#4C6158;--mark:var(--fern);--cta:var(--fern);--ink:#F4F8F1;--card:#EEF2EC;--line:rgba(18,51,42,.2);--f:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;--gut:16px;color-scheme:light;transition:--bg .9s ease,--fg .9s ease,--dim .9s ease,--mark .9s ease,--cta .9s ease,--ink .9s ease,--card .9s ease,--line .9s ease}
+:root[data-zone="canopy"]{--bg:var(--pine);--fg:var(--mist);--dim:#A9BDB0;--mark:var(--leaf);--cta:var(--leaf);--ink:var(--pine);--card:#1A4335;--line:rgba(227,232,226,.22)}
+:root[data-zone="stem"]{--bg:var(--sap);--fg:var(--peat);--dim:#5F4B30;--mark:var(--fern);--cta:var(--fern);--ink:#F4F8F1;--card:#F0DFB8;--line:rgba(46,33,23,.24)}
+:root[data-zone="ground"]{--bg:var(--peat);--fg:var(--sap);--dim:#B5A27F;--mark:var(--leaf);--cta:var(--leaf);--ink:var(--pine);--card:#3A2B1E;--line:rgba(230,207,159,.22)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}fieldset{border:0;min-width:0}ul,ol{list-style:none}a{color:inherit}button,input,textarea{font:inherit;color:inherit}canvas,svg{display:block;max-width:100%}[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gut),1240px);margin-inline:auto}
+.sec{padding:clamp(76px,12vw,170px) 0}
+.h{font-family:var(--f);font-stretch:62%;font-weight:800;font-size:clamp(50px,13.4vw,132px);line-height:.86;letter-spacing:-.008em;text-transform:uppercase;text-wrap:balance}.h .ln{display:block}
+.note{font:600 12px/1.4 var(--f);font-stretch:118%;letter-spacing:.012em;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px 0 20px;border:0;background:var(--cta);color:var(--ink);font:700 14px/1 var(--f);font-stretch:112%;letter-spacing:.01em;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+.btn.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg);clip-path:none}.btn.line:focus-visible{outline-color:var(--mark);outline-offset:3px}
+@media (min-width:900px){:root{--gut:72px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;pointer-events:none;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.hd.is-up{transform:translateY(-130%)}
+.hd>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 15px;background:var(--bg);border:1px solid var(--line);border-radius:999px;text-decoration:none;cursor:pointer;font:600 12px/1 var(--f);font-stretch:118%}
+.logo{padding-left:6px;font:800 15px/.9 var(--f);font-stretch:62%;letter-spacing:.02em;text-transform:uppercase}
+.logo svg{width:32px;height:32px;flex:none}
+.logo{padding:4px 12px;background:#F4F7F2;border-color:rgba(18,51,42,.2);color:#12332A}
+.logo-img{display:block;height:36px;width:auto;max-width:42vw;object-fit:contain}
+.logo-fb{display:none;align-items:center;gap:9px}
+.logo.no-img{padding-left:6px}.logo.no-img .logo-img{display:none}.logo.no-img .logo-fb{display:flex}
+.hd-nav,.hd-num{display:none}
+.hd-call{min-height:44px;padding:0 18px 0 14px;font-size:13px}
+.hd-r{display:flex;align-items:center;gap:8px}
+.alt{position:fixed;left:12px;bottom:12px;z-index:55;display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;font:600 12px/1 var(--f);font-stretch:118%;font-variant-numeric:tabular-nums}
+.alt-rail{position:relative;width:3px;height:24px;border-radius:3px;background:var(--line);overflow:hidden}
+.alt-rail i{position:absolute;inset:0;background:var(--mark);transform:scaleY(0);transform-origin:50% 0}
+.dock-call{position:fixed;right:12px;bottom:12px;z-index:55;min-height:44px;padding:0 20px 0 16px;font-size:13px}
+.alt,.dock-call{transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1)}
+@media (max-width:899px){.at-top .alt,.at-top .dock-call{opacity:0;transform:translateY(24px);pointer-events:none}}
+.menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px 16px 28px;overflow:auto;background:var(--leaf);color:var(--pine);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.menu[hidden]{display:none}
+.menu.open{clip-path:inset(0);visibility:visible;transition-delay:0s}
+.menu nav{display:grid}
+.menu nav a{text-decoration:none;font:800 clamp(52px,15.5vw,120px)/.9 var(--f);font-stretch:62%;text-transform:uppercase;transform:translateY(34px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*55ms + 180ms)}
+.menu.open nav a{transform:none;opacity:1}
+.menu-ft{display:grid;gap:6px;font-weight:600;font-size:18px}
+.menu-x{position:absolute;right:12px;top:10px;min-height:44px;padding:5px 16px;border:1.5px solid var(--pine);border-radius:999px;background:transparent;font:600 12px/1 var(--f);font-stretch:118%;cursor:pointer}
+.menu :focus-visible{outline-color:var(--pine)}
+@media (min-width:900px){
+.hd{padding:16px 20px}
+.hd-nav{display:inline-flex;gap:2px;padding:4px}
+.hd-nav a{padding:11px 14px;border-radius:999px;text-decoration:none;transition:background-color .25s,color .25s}
+.hd-nav a:hover{background:var(--fg);color:var(--bg)}
+.hd-call{padding:0 22px 0 18px}.hd-num{display:inline}
+.hd-menu,.dock-call{display:none}
+.alt{left:18px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:12px;padding:16px 8px}
+.alt-rail{height:min(34vh,300px)}
+.alt b{writing-mode:vertical-rl}
+}
+</style>
+<header class="hd" id="hd">
+  <a class="chip logo" href="#top" aria-label="RH Tree Contractors, back to top">
+    <img class="logo-img" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e8ae1f13fb494dfef2c2db_output.png" alt="" onerror="this.parentNode.classList.add('no-img')">
+    <span class="logo-fb"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="19" cy="21" r="11.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18.5" cy="21.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18.5" cy="21.5" r="1.9" fill="var(--mark)"/></svg>
+<span>RH Tree<br>Contractors</span></span>
+  </a>
+  <nav class="chip hd-nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#fencing">Fencing</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hd-r">
+    <a class="btn hd-call" href="tel:+447708366650" aria-label="Call 07708 366650">Call<span class="hd-num">&nbsp;07708 366650</span></a>
+    <button class="chip hd-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <button class="menu-x" type="button">Close</button>
+  <nav aria-label="Menu">
+    <a href="#services" style="--i:0">Services</a>
+    <a href="#work" style="--i:1">Work</a>
+    <a href="#fencing" style="--i:2">Fencing</a>
+    <a href="#reviews" style="--i:3">Reviews</a>
+    <a href="#areas" style="--i:4">Areas</a>
+    <a href="#contact" style="--i:5">Contact</a>
+  </nav>
+  <p class="menu-ft"><a href="tel:+447708366650">07708 366650</a><a href="mailto:rhtreecontractors@gmail.com">rhtreecontractors@gmail.com</a></p>
+</div>
+<div class="alt" aria-hidden="true"><span class="alt-rail"><i id="altf"></i></span><b id="altz">Crown</b></div>
+<a class="btn dock-call" href="tel:+447708366650">Call 07708 366650</a>
+
+<main id="top">
+
+<style>
+.descent{position:relative}
+.stage{position:sticky;top:0;z-index:3;height:46vh;height:clamp(290px,46svh,520px);background:var(--bg)}
+.stage::after{content:"";position:absolute;inset:100% 0 auto;height:24px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.stage canvas{width:100%;height:100%}
+.steps{position:relative;z-index:1;width:min(100% - 2*var(--gut),1240px);margin-inline:auto}
+.step{min-height:58vh;min-height:58svh;padding:34px 0 70px}
+.step-hero{min-height:0;padding-top:28px}
+.fit{container-type:inline-size;margin-bottom:22px;font-family:var(--f);font-stretch:62%;font-weight:800;line-height:.8;letter-spacing:-.012em;text-transform:uppercase}
+.fit-l{display:block;width:max-content;white-space:nowrap;font-size:calc(92vw / var(--k));font-size:calc(100cqi / var(--k))}
+.lede{max-width:33ch;font-size:19px;line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hint{display:flex;align-items:center;gap:8px;margin-top:30px}
+.hint span{display:inline-block;animation:bob 1.7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.step-h{font-size:clamp(46px,12.8vw,100px);margin:12px 0 18px}
+.step>p:not(.note){max-width:37ch}
+.step>p+.note{margin-top:16px}
+@media (min-width:900px){
+.descent{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.stage{grid-area:1/2;align-self:start;height:100vh;height:100svh;background:transparent}
+.stage::after{display:none}
+.steps{grid-area:1/1;width:auto;margin:0;padding:0 28px 0 max(var(--gut),calc((100vw - 1240px)/2))}
+.step{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 90px}
+.lede{font-size:21px}
+}
+</style>
+<section class="descent" id="descent" data-zone="sky">
+  <div class="stage" id="stage"><canvas id="tree" role="img" aria-label="Drawing of a tall tree. As you scroll it is pruned, taken apart in sections, felled and cut into logs."></canvas></div>
+  <div class="steps">
+    <div class="step step-hero">
+      <h1 class="fit" id="fit" aria-label="Tree surgeons for the Highlands"><span class="fit-l" style="--k:1.72" aria-hidden="true">Tree</span><span class="fit-l" style="--k:3.7" aria-hidden="true">Surgeons</span><span class="fit-l" style="--k:7.05" aria-hidden="true">for the Highlands</span></h1>
+      <p class="lede">Robin Howie and his team fell, dismantle and prune trees from Nairn to Skye, and tidy up properly afterwards. Based in Inverness. NPTC qualified. Insured to £10 million.</p>
+      <div class="cta"><a class="btn" href="#contact">Get a free quote</a><a class="btn line" href="tel:+447708366650">Call 07708 366650</a></div>
+      <p class="note hint"><span aria-hidden="true">↓</span> Scroll to bring this tree down</p>
+    </div>
+    <article class="step" data-step="1">
+      <p class="note">How a tree comes down, stage 1 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Take only</span><span class="ln">what needs</span><span class="ln">to go</span></h2>
+      <p>Most trees don't need felling. Crown reduction, thinning and lifting take out dangerous or overhanging limbs and let the light back in. We work to BS3998:2010, which means no lopping and no topping.</p>
+      <p class="note">Crown reduction, crown lifting, thinning, siding out, deadwooding</p>
+    </article>
+    <article class="step" data-step="2">
+      <p class="note">Stage 2 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Tight spot?</span><span class="ln">Down in</span><span class="ln">pieces</span></h2>
+      <p>Where there's a house, a road or a greenhouse underneath, a climber on rope and harness takes the tree apart from the top. Each section is lowered to the ground on a line.</p>
+      <p class="note">Sectional dismantling by qualified climbers</p>
+    </article>
+    <article class="step" data-step="3">
+      <p class="note">Stage 3 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Room to fall?</span><span class="ln">One clean</span><span class="ln">cut</span></h2>
+      <p>With enough space, the stem is felled from the ground. A wedge cut sets the direction. A rope set high in the tree, pulled by hand or by winch, keeps the fall on line.</p>
+      <p class="note">Felling with wedge cuts, pull lines and winches</p>
+    </article>
+    <article class="step" data-step="4">
+      <p class="note">Stage 4 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Then the</span><span class="ln">tidy-up</span></h2>
+      <p>Logs are cut to a sensible size and the mulch is piled neatly. We can turn the timber into firewood on site, ready to season and burn. Whether the stump stays is up to you.</p>
+      <p class="note">Firewood processing, stump removal</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.band{display:grid;gap:clamp(2px,1vw,12px);padding:clamp(44px,7vw,100px) 0 0}
+.mq{overflow:hidden;white-space:nowrap}
+.mq-t{display:inline-flex;align-items:center;gap:.32em;padding-right:.32em;font:800 clamp(54px,11vw,150px)/1 var(--f);font-stretch:62%;text-transform:uppercase;will-change:transform}
+.mq-t i{flex:none;width:.32em;height:.32em;border-radius:50%;border:.07em solid var(--mark)}
+.mq-o .mq-t{font-weight:700;font-stretch:100%;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+</style>
+<section class="band" data-zone="canopy" aria-label="Qualifications, insurance and the sectors we work in">
+  <div class="mq" data-dir="-1"><div class="mq-t"><span>NPTC City &amp; Guilds qualified</span><i></i><span>Work to BS3998:2010</span><i></i><span>£10 million liability insurance</span><i></i><span>Licensed waste carrier</span><i></i></div></div>
+  <div class="mq mq-o" data-dir="1"><div class="mq-t"><span>Domestic</span><i></i><span>Commercial</span><i></i><span>Utilities</span><i></i><span>Forestry</span><i></i></div></div>
+</section>
+
+<style>
+.stmt{max-width:26ch;font:600 clamp(31px,5.6vw,76px)/1.03 var(--f);font-stretch:68%;letter-spacing:-.012em}
+.about-g{display:grid;gap:22px;margin-top:clamp(30px,5vw,64px)}
+.about-g p{max-width:44ch;color:var(--dim)}
+@media (min-width:900px){.about-g{grid-template-columns:1fr 1fr;gap:64px}}
+</style>
+<section class="sec about" data-zone="canopy">
+  <div class="wrap">
+    <p class="stmt" data-ink>RH Tree Contractors is a team of five led by Robin Howie, based in Inverness. Ten years of experience and more than 100 finished jobs for homeowners, businesses, utilities and forestry.</p>
+    <div class="about-g">
+      <p>Everyone on the team holds NPTC City &amp; Guilds certificates. The work follows BS3998:2010, the British Standard for tree work.</p>
+      <p>We're insured for public liability, employers' liability and professional indemnity, and hold a waste carrier's licence. Ask and we'll send the certificates, including the £10 million liability one.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svcs{padding-top:0}
+.svc-list{margin-top:clamp(34px,6vw,72px);border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px 14px;padding:22px 0 24px;border-top:1px solid var(--line)}
+.svc-t{grid-area:1/1;font:800 clamp(36px,9.6vw,84px)/.9 var(--f);font-stretch:62%;letter-spacing:-.005em;text-transform:uppercase;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .35s}
+.svc-i{grid-area:1/2;width:72px;height:72px;overflow:visible}
+.svc-d{grid-column:1/-1;max-width:46ch;color:var(--dim);transition:color .35s}
+.svc-k{grid-column:1/-1}
+.svc.is-on .svc-t{transform:translateX(10px);color:var(--mark)}
+.svc.is-on .svc-d{color:var(--fg)}
+.svc-i *{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.svc-i .o{stroke:var(--mark)}
+.svc-i .f{fill:var(--bg);stroke:none}
+.svc-i .mv{transition:transform .8s cubic-bezier(.3,.8,.2,1),opacity .4s,stroke-dashoffset .8s cubic-bezier(.3,.8,.2,1)}
+.i1 .m0{transform-origin:60px 6px}.is-on .i1 .m0{transform:translateX(30px) scaleY(5.9)}.is-on .i1 .m1{transform:translate(30px,69px)}.is-on .i1 .m2{transform:translate(-31px,46px);transition-delay:.14s}
+.i2 .m1{transform-origin:60px 44px}.is-on .i2 .m1{transform:scale(.667)}
+.i3 .m1{transform-origin:12px 0;transform:scaleX(0)}.is-on .i3 .m1{transform:scaleX(1)}.i3 .m2{stroke-dasharray:100;stroke-dashoffset:100}.is-on .i3 .m2{stroke-dashoffset:0}.i3 .m3{opacity:0}.is-on .i3 .m3{opacity:1;transform:translateX(88px)}
+.i4 g{transform-box:fill-box;transform-origin:50% 100%}.is-on .i4 g{transform:scale(0)}.is-on .i4 .m2{transition-delay:.15s}.is-on .i4 .m3{transition-delay:.3s}.is-on .i4 .m4{transition-delay:.45s}.i4 .m5{opacity:0}.is-on .i4 .m5{opacity:1;transform:translateX(102px);transition:transform 1s linear,opacity .2s}
+.i5 .m1{transform-origin:52px 78px}.i5 .m2{transform-origin:84px 40px}.is-on .i5 .m1{animation:dig1 1.7s ease-in-out infinite alternate}.is-on .i5 .m2{animation:dig2 1.7s ease-in-out infinite alternate}
+@keyframes dig1{to{transform:rotate(-15deg)}}@keyframes dig2{to{transform:rotate(36deg)}}
+.is-on .i6 .m1{transform:translate(-6px,-6px)}.is-on .i6 .m2{transform:translate(6px,-6px)}.is-on .i6 .m3{transform:translate(-6px,6px)}.is-on .i6 .m4{transform:translate(6px,6px)}.i6 .m5{opacity:0}.is-on .i6 .m5{opacity:1}
+.i7 .m1{stroke-width:6;transform-box:fill-box;transform-origin:50% 100%}.i7 .m2,.i8 .m1{stroke-dasharray:100}
+.is-on .i7 .m1{animation:iRise .6s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}.is-on .i7 .m2{animation:iDraw .8s ease both;animation-delay:calc(var(--d,0s) + .3s)}.is-on .i8 .m1{animation:iDraw 1s ease both;animation-delay:var(--d,0s)}
+@keyframes iRise{from{transform:scaleY(0)}}@keyframes iDraw{from{stroke-dashoffset:100}}
+@media (min-width:900px){
+.svc{grid-template-columns:minmax(0,6fr) minmax(0,5fr) 120px;align-items:center;gap:8px 40px;padding:30px 0}
+.svc-t{grid-area:1/1/3/2}.svc-d{grid-area:1/2;align-self:end}.svc-k{grid-area:2/2;align-self:start}.svc-i{grid-area:1/3/3/4;width:120px;height:120px}
+}
+</style>
+<section class="sec svcs" id="services" data-zone="canopy">
+  <div class="wrap">
+    <h2 class="h" data-grow><span class="ln">What</span><span class="ln">we do</span></h2>
+    <ul class="svc-list">
+      <li class="svc">
+        <h3 class="svc-t">Tree dismantling &amp; felling</h3>
+        <svg class="svc-i i1" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 110h84"/><path class="o mv m0" d="M60 6v14"/><rect class="mv m1" x="50" y="20" width="20" height="21"/><rect class="mv m2" x="49" y="43" width="22" height="21"/><rect x="48" y="66" width="24" height="21"/><rect x="47" y="89" width="26" height="21"/></svg>
+        <p class="svc-d">Felled from the ground where there's room. Taken apart on rope and harness where there isn't. The stump can go too.</p>
+        <p class="note svc-k">Felling, sectional dismantling, stump removal</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">Tree pruning</h3>
+        <svg class="svc-i i2" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 110h84M60 110V72"/><circle class="o" cx="60" cy="44" r="24" stroke-dasharray="4 6"/><circle class="mv m1" cx="60" cy="44" r="36"/></svg>
+        <p class="svc-d">Reduce the size, lift the crown, thin it out or side it back. Dangerous and overhanging limbs come off and the light comes back.</p>
+        <p class="note svc-k">Crown reduction, crown lifting, thinning, siding out, deadwooding</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">Hedge trimming</h3>
+        <svg class="svc-i i3" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110h100"/><path d="M16 110V62q7-20 14-4q6-22 14-2q7-24 16-1q6-18 14 1q8-22 15 0q5-12 15 6v48"/><rect class="f mv m1" x="12" y="26" width="96" height="40"/><path class="mv m2" pathLength="100" d="M16 66h88"/><path class="o mv m3" d="M16 22v50"/></svg>
+        <p class="svc-d">Any size and any species, from a low garden hedge to a long roadside line. A cherry picker reaches the tall ones.</p>
+        <p class="note svc-k">Garden hedges, roadside lines, MEWP access</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">De-veg &amp; ground clearance</h3>
+        <svg class="svc-i i4" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 104h100"/><g class="mv m1"><path d="M26 104l-8-22M26 104l1-28M26 104l9-20"/></g><g class="mv m2"><path d="M50 104l-10-30M50 104l-1-40M50 104l10-32M50 104l16-18"/></g><g class="mv m3"><path d="M78 104l-9-24M78 104l2-34M78 104l11-22"/></g><g class="mv m4"><path d="M98 104l-6-16M98 104l4-20"/></g><path class="o mv m5" d="M6 72v38"/></svg>
+        <p class="svc-d">Rhododendron and gorse taken out, trees and scrub cleared, on gardens and commercial sites alike.</p>
+        <p class="note svc-k">Rhododendron, gorse, scrub, site clearance</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">Excavator &amp; machinery work</h3>
+        <svg class="svc-i i5" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 110h104"/><rect x="18" y="94" width="50" height="14" rx="7"/><path d="M28 94V74h24l6 8v12"/><g class="m1"><path d="M52 78L84 40"/><g class="m2"><path d="M84 40l14 34"/><path class="o" d="M90 74h16l-4 12q-8 2-12-12z"/></g></g></svg>
+        <p class="svc-d">When a site is awkward or hard to reach, we bring machinery that suits the conditions.</p>
+        <p class="note svc-k">Excavators and plant for difficult sites</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">On-site firewood</h3>
+        <svg class="svc-i i6" viewBox="0 0 120 120" aria-hidden="true"><g class="mv m1"><path d="M60 60V28A32 32 0 0 0 28 60z"/><path d="M60 44A16 16 0 0 0 44 60"/></g><g class="mv m2"><path d="M60 60V28A32 32 0 0 1 92 60z"/><path d="M60 44A16 16 0 0 1 76 60"/></g><g class="mv m3"><path d="M60 60V92A32 32 0 0 1 28 60z"/><path d="M60 76A16 16 0 0 1 44 60"/></g><g class="mv m4"><path d="M60 60V92A32 32 0 0 0 92 60z"/><path d="M60 76A16 16 0 0 0 76 60"/></g><path class="o mv m5" d="M60 12v96M12 60h96"/></svg>
+        <p class="svc-d">The timber from your tree, split and processed where it came down, ready to season and burn.</p>
+        <p class="note svc-k">Splitting and processing after tree work</p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">Fencing</h3>
+        <svg class="svc-i i7" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 108h104"/><path class="m1" d="M24 108V44"/><path class="m1" d="M60 108V44" style="--d:.1s"/><path class="m1" d="M96 108V44" style="--d:.2s"/><path class="m2" pathLength="100" d="M10 60h100"/><path class="m2" pathLength="100" d="M10 86h100" style="--d:.15s"/></svg>
+        <p class="svc-d">Post and rail, slatted, garden, stock and deer fencing, plus gates.</p>
+        <p class="note svc-k"><a href="#fencing">See the fence types</a></p>
+      </li>
+      <li class="svc">
+        <h3 class="svc-t">Paths &amp; driveways</h3>
+        <svg class="svc-i i8" viewBox="0 0 120 120" aria-hidden="true"><path class="m1" pathLength="100" d="M22 112C30 78 66 70 58 10"/><path class="m1" pathLength="100" d="M98 112C98 80 92 60 70 10" style="--d:.12s"/><path class="o" d="M60 104l1-14M63 76l3-12M67 50v-10M65 28l-1-8"/></svg>
+        <p class="svc-d">A newer line of work for us: paths and driveways, usually once the wind-blown trees and overgrown hedges are out of the way.</p>
+        <p class="note svc-k">Landscaping, paths, driveways</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.checks{padding-top:0}
+.chk{display:grid;gap:14px;margin-top:clamp(34px,6vw,70px)}
+.chk li{position:relative;padding:56px 20px 26px;background:var(--card);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.chk li::before{content:"";position:absolute;left:20px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.chk h3{margin-bottom:10px;font:800 clamp(30px,7.4vw,44px)/.94 var(--f);font-stretch:62%;text-transform:uppercase}
+.chk p{max-width:42ch;color:var(--dim)}
+@media (min-width:900px){.chk{grid-template-columns:repeat(6,1fr);gap:18px}.chk li{grid-column:span 2}.chk li:nth-child(n+4){grid-column:span 3}}
+</style>
+<section class="sec checks" data-zone="canopy">
+  <div class="wrap">
+    <h2 class="h" data-grow><span class="ln">Five checks</span><span class="ln">before the</span><span class="ln">saw starts</span></h2>
+    <ul class="chk">
+      <li><h3>Protected trees</h3><p>We check whether a tree sits in a Conservation Area or under a Tree Preservation Order and tell you about any restrictions. The landowner is responsible in law, so we show you how to confirm it.</p></li>
+      <li><h3>Bats</h3><p>Bat roosts are protected by law. If there are signs of bats, a specialist ecologist advises before any cutting and can help with a protected species licence.</p></li>
+      <li><h3>Nesting birds</h3><p>We don't disturb nests. One customer's hedge trim was put back until the chicks had fledged.</p></li>
+      <li><h3>Power lines</h3><p>If a tree stands, or could fall, within 10 metres of an overhead power line, we talk to the network operator before starting.</p></li>
+      <li><h3>Phone lines</h3><p>Work near BT lines goes to surgeons who know how to work around those cables.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.rings-g{display:grid;gap:36px}
+.rings-c{width:100%;max-width:560px;aspect-ratio:1;margin-inline:auto}
+.rings-c canvas{width:100%;height:100%}
+.facts{font-size:clamp(46px,12.4vw,116px)}
+.facts b{font-weight:inherit;font-variant-numeric:tabular-nums}
+.rings-p{max-width:40ch;margin-top:24px}
+.papers{margin-top:22px;border-bottom:1px solid var(--line)}
+.papers li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.papers li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;border:2px solid var(--mark)}
+@media (min-width:900px){.rings-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}.facts{font-size:clamp(46px,6.6vw,96px)}}
+</style>
+<section class="sec rings" id="numbers" data-zone="stem">
+  <div class="wrap rings-g">
+    <div class="rings-c"><canvas id="rings" role="img" aria-label="Cross-section of a trunk with ten growth rings, one for each year of experience."></canvas></div>
+    <div>
+      <h2 class="h facts" data-grow><span class="ln"><b data-count="10">10</b> years in</span><span class="ln"><b data-count="100" data-suffix="+">100+</b> jobs done</span><span class="ln"><b data-count="5">5</b> on the team</span><span class="ln">£<b data-count="10">10</b>m insured</span></h2>
+      <p class="rings-p">There's a ring for each year. The paperwork behind the numbers is yours to see on request.</p>
+      <ul class="papers">
+        <li>NPTC City &amp; Guilds certificates for every team member</li>
+        <li>Public liability, employers' liability and professional indemnity insurance</li>
+        <li>Waste carrier's licence</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.road-pin{display:flex;flex-direction:column;gap:14px;padding:70px 0 80px}
+.js .road{height:calc(100vh + 1500px);height:calc(100svh + 1500px)}
+.js .road-pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;overflow:hidden}
+.road-h{font-size:clamp(40px,10.2vw,112px)}
+.road-p{max-width:40ch;margin-top:12px}
+.road-view{height:280px}
+.js .road-view{flex:1 1 0;height:auto;min-height:150px;max-height:520px}
+.road-view canvas{width:100%;height:100%}
+.road-n{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.road-n dt{min-height:2.8em}
+.road-n dd{display:flex;align-items:baseline;gap:8px;font:800 clamp(54px,14vw,120px)/.9 var(--f);font-stretch:62%;font-variant-numeric:tabular-nums}
+.road-n dd b{font-weight:inherit}
+.road-n dd span{white-space:nowrap}
+.road-k{margin-top:10px}
+</style>
+<section class="road" id="work" data-zone="stem" aria-labelledby="road-h">
+  <div class="road-pin">
+    <div class="wrap">
+      <h2 class="h road-h" id="road-h">Muthu Newton Hotel, Nairn</h2>
+      <p class="road-p">Trees and hedges had grown out over the road. We cut the hedge back and lifted every crown.</p>
+    </div>
+    <div class="road-view"><canvas id="road" role="img" aria-label="Schematic of the roadside. Forty overhanging trees and a 180 metre hedge are trimmed as you scroll."></canvas></div>
+    <div class="wrap">
+      <dl class="road-n">
+        <div><dt class="note">Overhanging trees lifted above 5 m</dt><dd><b id="rTrees">40</b><span class="note">of 40</span></dd></div>
+        <div><dt class="note">Overgrown hedge cut back, in metres</dt><dd><b id="rHedge">180</b><span class="note">of 180</span></dd></div>
+      </dl>
+      <p class="note road-k">Schematic, not to scale. Keep scrolling to work along the road.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.shots{padding-top:clamp(20px,4vw,56px)}
+.shots-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.shots-nav{display:flex;align-items:center;gap:8px}
+.shots-nav .note{min-width:4.4em;font-variant-numeric:tabular-nums}
+.rnd{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1.5px solid var(--fg);border-radius:50%;background:transparent;font:600 18px/1 var(--f);cursor:pointer;transition:background-color .25s,color .25s}
+.rnd:hover{background:var(--fg);color:var(--bg)}
+.strip{position:relative;display:flex;align-items:flex-end;gap:12px;margin-top:clamp(26px,5vw,56px);padding:4px max(var(--gut),calc((100vw - 1240px)/2)) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(var(--gut),calc((100vw - 1240px)/2));overscroll-behavior-x:contain;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.shot{flex:none;width:min(72vw,400px);scroll-snap-align:center}
+.shot.land{width:min(86vw,640px)}.shot.sq{width:min(78vw,480px)}
+.shot-b{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;overflow:hidden;background:var(--card);cursor:zoom-in;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%)}
+.land .shot-b{aspect-ratio:4/3}.sq .shot-b{aspect-ratio:1}
+.shot-b:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
+.shot-m{position:absolute;left:-9%;top:-6%;width:118%;height:112%;max-width:none;object-fit:cover;transform:translate3d(var(--px,0%),var(--py,0%),0);will-change:transform}
+.shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:10px;font-weight:600}
+.play{position:absolute;left:16px;bottom:16px;width:54px;height:54px;border-radius:50%;background:var(--cta)}
+.play::after{content:"";position:absolute;left:21px;top:16px;border:11px solid transparent;border-left:17px solid var(--ink);border-right:0}
+.strip-bar{height:3px;margin-top:14px;background:var(--line);overflow:hidden}
+.strip-bar i{display:block;height:100%;background:var(--mark);transform:scaleX(0);transform-origin:0 50%}
+.strip-hint{margin-top:10px}
+.js .strip.in .shot-b{animation:cut .95s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+.js .strip.in .shot-m{animation:settle 1.5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes cut{from{clip-path:polygon(0 0,0 0,0 100%,0 100%,0 100%)}}
+@keyframes settle{from{scale:1.28}}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(12,24,19,.97);color:#E3E8E2;opacity:0;transition:opacity .25s}
+.lb[hidden]{display:none}
+.lb.open{opacity:1}
+.lb-stage{position:absolute;inset:0;touch-action:none}
+.lb-stage img,.lb-stage iframe{position:fixed;max-width:none;border:0;object-fit:cover;background:#0C1813}
+.lb-x{position:absolute;right:12px;top:10px;z-index:2;background:transparent;border-color:rgba(227,232,226,.5);color:#E3E8E2}
+.lb-ft{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px 18px}
+.lb-cap{font-weight:600}
+.lb-nav{display:flex;align-items:center;gap:10px}
+.lb .rnd{border-color:#E3E8E2;color:#E3E8E2}.lb .rnd:hover{background:#E3E8E2;color:#12332A}
+.lb .note{min-width:4.4em;text-align:center;color:#A9BDB0;font-variant-numeric:tabular-nums}
+.lb :focus-visible{outline-color:#86D95A}
+</style>
+<section class="sec shots" id="gallery" data-zone="stem">
+  <div class="wrap shots-hd">
+    <h2 class="h" data-grow><span class="ln">The work</span><span class="ln">in photos</span></h2>
+    <div class="shots-nav"><span class="note" id="shotCount">1 / 14</span><button class="rnd" type="button" id="shotPrev" aria-label="Previous photo">&larr;</button><button class="rnd" type="button" id="shotNext" aria-label="Next photo">&rarr;</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Photos of our work. Scroll sideways to see more.">
+      <figure class="shot land" data-cap="See us in action" data-yt="Xc_SffVaWRk" style="--i:0">
+        <button class="shot-b" type="button" aria-label="Play video: see us in action"><video class="shot-m" muted loop playsinline preload="none" poster="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585%2F67d3374c2c59b0da1af83f3a_INTRO-VID-poster-00001.jpg"><source src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585%2F67d3374c2c59b0da1af83f3a_INTRO-VID-transcode.mp4" type="video/mp4"></video><span class="play" aria-hidden="true"></span></button>
+        <figcaption><span>See us in action</span><span class="note">Video</span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Before, Muthu Newton Hotel, Nairn" style="--i:1">
+        <button class="shot-b" type="button" aria-label="Open photo: Before, Muthu Newton Hotel, Nairn"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64b0567b8c6071e96df92193_8b4a7097-9f40-4a9d-8849-85148fc751d8%201.png" alt="Roadside trees and hedge at the Muthu Newton Hotel before the work" loading="lazy" decoding="async"></button>
+        <figcaption><span>Before</span><span class="note">Muthu Newton Hotel, Nairn</span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="During, Muthu Newton Hotel, Nairn" style="--i:2">
+        <button class="shot-b" type="button" aria-label="Open photo: During, Muthu Newton Hotel, Nairn"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64be9d7a15333e1865ace209_Untitled.jpg" alt="Hedge being cut back from the road at the Muthu Newton Hotel" loading="lazy" decoding="async"></button>
+        <figcaption><span>During</span><span class="note">Muthu Newton Hotel, Nairn</span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="After, Muthu Newton Hotel, Nairn" style="--i:3">
+        <button class="shot-b" type="button" aria-label="Open photo: After, Muthu Newton Hotel, Nairn"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64b05682d6b2a2c7e8f3522c_40380a3a-6c59-4d21-aa2f-21e0b5f119ca%201.png" alt="Roadside trees at the Muthu Newton Hotel after crown lifting" loading="lazy" decoding="async"></button>
+        <figcaption><span>After</span><span class="note">Muthu Newton Hotel, Nairn</span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree pruning" style="--i:4">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree pruning"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65edc4166a8f8ff05f2708e8_b988281e-8ff6-4ff4-80d3-65e79b39c15f%20(1).jpg" alt="Photo from a tree pruning job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree pruning</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree pruning" style="--i:5">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree pruning"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65edca480d55f0c26e5efbc0_tree%20pruning%20inverness.jpg" alt="Photo from a tree pruning job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree pruning</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree pruning" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree pruning"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65edca429d04bdfcdc478e76_tree%20pruning%20service%20inverness.jpg" alt="Photo from a tree pruning job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree pruning</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree removal" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree removal"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e70cb76e375fe91c7e8d69_tree-removal-inverness.jpg" alt="Photo from a tree removal job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree removal</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree maintenance" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree maintenance"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e897a1d1f02b61aa8fdc9d_TREE%20MAINTENANCE%20SERVICES%20INVERNESS.jpg" alt="Photo from a tree maintenance job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree maintenance</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree maintenance" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree maintenance"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64cd872e53e0c5bc9d8242c6_5adfabe6-3520-4c59-b1af-14cac9909b5d.JPG" alt="Photo from a tree maintenance job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree maintenance</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree maintenance" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree maintenance"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64bfbca74eba42c66aee1b7c_357725562_256308727149038_891856517204726113_n.jpg" alt="Photo from a tree maintenance job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree maintenance</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Tree maintenance" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Tree maintenance"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64cd872e9d9dd1b588ca1a01_0aa9909a-fc7e-4911-9ec4-d442e9f482a4.JPG" alt="Photo from a tree maintenance job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Tree maintenance</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="On site" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: On site"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/67d0ad5087aa2d7aa6fb4822_rh-tree-contractors-tree-service-scotland.jpg" alt="RH Tree Contractors at work" loading="lazy" decoding="async"></button>
+        <figcaption><span>On site</span><span class="note"></span></figcaption>
+      </figure>
+      <figure class="shot" data-cap="Garden fencing" style="--i:6">
+        <button class="shot-b" type="button" aria-label="Open photo: Garden fencing"><img class="shot-m" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/66e96c836c6370368112566b_garden%20fencing%20service%20contractor%20inverness.jpg" alt="Photo of a garden fencing job" loading="lazy" decoding="async"></button>
+        <figcaption><span>Garden fencing</span><span class="note"></span></figcaption>
+      </figure>
+  </div>
+  <div class="wrap">
+    <div class="strip-bar"><i id="stripFill"></i></div>
+    <p class="note strip-hint">Swipe sideways. Tap a photo to open it.</p>
+  </div>
+</section>
+
+<style>
+.jobs{padding-top:clamp(20px,4vw,56px)}
+.job{padding:22px 0 26px;border-top:1px solid var(--line)}
+.job h3{margin-bottom:10px;font:800 clamp(30px,7.4vw,46px)/.94 var(--f);font-stretch:62%;text-transform:uppercase;text-wrap:balance}
+.job p{max-width:42ch;color:var(--dim)}
+.job-links{margin-top:14px;padding:24px 20px 12px;border:0;background:var(--fg);color:var(--bg);clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+.job-links a{display:block;padding:14px 0;border-top:1px solid var(--bg);font-weight:600;text-decoration:none}
+.job-links a:last-child{padding-bottom:24px}
+.job-links a:focus-visible{outline-color:var(--bg);outline-offset:-2px}
+@media (min-width:900px){.jobs-g{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;align-items:start}.job-links{margin-top:0}}
+</style>
+<section class="sec jobs" data-zone="stem">
+  <div class="wrap jobs-g">
+    <article class="job"><h3>Commercial site clearance</h3><p>A commercial site cleared with extra hands from Inverness, and the timber hauled away just in time.</p></article>
+    <article class="job"><h3>Driveway, paths and a wee crown lift</h3><p>Several wind-blown trees removed, hedges reduced and the driveway lifted. Then new paths and driveways, done before the snow arrived. Site manager: Tess.</p></article>
+    <nav class="job job-links" aria-label="Photos and video"><h3>See the real thing</h3><a href="https://www.instagram.com/rhtreecontractors" target="_blank" rel="noopener">Photos on Instagram</a><a href="https://www.facebook.com/profile.php?id=100083097382341" target="_blank" rel="noopener">Updates on Facebook</a><a href="https://www.youtube.com/watch?v=Xc_SffVaWRk" target="_blank" rel="noopener">Watch us at work on YouTube</a></nav>
+  </div>
+</section>
+
+<style>
+.fence{padding-top:0}
+.fence-p{max-width:46ch;margin-top:22px}
+.fence-view{height:clamp(190px,30vw,340px);margin-top:clamp(28px,5vw,56px);border-bottom:2px solid var(--fg);overflow:hidden}
+.fence-view svg{width:100%;height:100%}
+.f-post,.f-slat,.f-rail,.f-back{fill:var(--fg)}.f-back{opacity:.32}
+.f-wire{fill:none;stroke:var(--fg);stroke-width:2}.f-stay{fill:none;stroke:var(--fg);stroke-width:1.2;opacity:.7}.f-o{fill:none;stroke:var(--mark);stroke-width:3;animation:fFade .6s .5s both}
+.f-post,.f-slat,.f-back{transform-box:fill-box;transform-origin:50% 100%;animation:fRise .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*22ms)}
+.f-rail,.f-wire{transform-box:fill-box;transform-origin:0 50%;animation:fSweep .9s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--i)*60ms + 260ms)}
+.f-stay{animation:fFade .5s both;animation-delay:calc(var(--i)*8ms + 500ms)}
+@keyframes fRise{from{transform:scaleY(0)}}@keyframes fSweep{from{transform:scaleX(0)}}@keyframes fFade{from{opacity:0}}
+.fence-tabs{display:flex;gap:6px;padding:16px 0 14px;overflow-x:auto;scrollbar-width:none}
+.fence-tabs::-webkit-scrollbar{display:none}
+.fence-tabs button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--dim);border-radius:999px;background:transparent;font:600 13px/1 var(--f);font-stretch:112%;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.fence-tabs button[aria-selected="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.fence-types{display:grid;gap:22px;margin-top:8px}
+.fence-types h3{margin-bottom:8px;font:800 clamp(34px,8.4vw,60px)/.92 var(--f);font-stretch:62%;text-transform:uppercase}
+.fence-types p{max-width:46ch}
+.js .fence-types article{display:none}.js .fence-types article.on{display:block}
+.fence-x{max-width:46ch;margin-top:26px;color:var(--dim)}
+</style>
+<section class="sec fence" id="fencing" data-zone="stem">
+  <div class="wrap">
+    <h2 class="h" data-grow><span class="ln">Timber in</span><span class="ln">as well as</span><span class="ln">timber out</span></h2>
+    <p class="fence-p">We build fences around Inverness and beyond, for gardens, fields and stock ground. Quotes are free and carry no obligation. The work is insured and guaranteed.</p>
+  </div>
+  <div class="fence-view"><svg id="fenceSvg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of the selected fence type"></svg></div>
+  <div class="wrap">
+    <div class="fence-tabs" id="fenceTabs" role="tablist" aria-label="Fence types"></div>
+    <div class="fence-types">
+      <article data-type="rail"><h3>Post &amp; rail</h3><p>Softwood posts and rails. Right for large gardens and field boundaries, where you want a boundary that's secure without shouting about it.</p></article>
+      <article data-type="hitmiss"><h3>Hit &amp; miss slatted</h3><p>Vertical slats on both sides, offset so the fence screens fully and still lets the wind through. It stands up to strong wind better than most fences.</p></article>
+      <article data-type="single"><h3>Single-sided slatted</h3><p>Fewer slats, lower cost, a little less screening. A sensible choice if your neighbour already has a fence.</p></article>
+      <article data-type="garden"><h3>Garden fencing &amp; gates</h3><p>Fences and gates in certified fencing timber, for security, privacy or a better-looking boundary.</p></article>
+      <article data-type="stock"><h3>Stock fencing</h3><p>Part of the business from the start. Built to suit your ground and your animals.</p></article>
+      <article data-type="deer"><h3>Deer fencing</h3><p>Galvanised deer fences and deer gates that protect land, livestock and herds.</p></article>
+    </div>
+    <p class="fence-x">We also put up site hoardings, and supply posts, panels and materials for DIY jobs.</p>
+  </div>
+</section>
+
+<style>
+.revs{padding-top:0}
+.rev-list{margin-top:clamp(34px,6vw,70px)}
+.rev{display:grid;gap:8px;padding:22px 0 26px;border-top:1px solid var(--line)}
+.rev:last-child{border-bottom:1px solid var(--line)}
+.rev h3{font:800 clamp(40px,10vw,68px)/.9 var(--f);font-stretch:62%;text-transform:uppercase}
+.rev p:not(.note){max-width:36ch;margin-top:6px}
+.rev-more{max-width:52ch;margin-top:26px;color:var(--dim)}
+@media (min-width:900px){.rev-list{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}.rev{align-content:start;border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec revs" id="reviews" data-zone="stem">
+  <div class="wrap">
+    <h2 class="h" data-grow><span class="ln">What customers</span><span class="ln">picked out</span></h2>
+    <ul class="rev-list">
+      <li class="rev"><h3>Jack Bracewell</h3><p class="note">Inverness, large tree removal</p><p>Had a large tree taken down and picked out how professionally Robin handled it.</p></li>
+      <li class="rev"><h3>Willy Wick</h3><p class="note">Inverness, hedges and trees</p><p>Praised the quality of the work, the tidy finish and the value for money.</p></li>
+      <li class="rev"><h3>Alison Marr</h3><p class="note">Inverness, felling and hedges</p><p>Pleased with the felling and the hedge tidy, and that the price was talked through upfront.</p></li>
+    </ul>
+    <p class="rev-more">Other reviews mention tidy sites, logs cut to a sensible size, mulch piled neatly, jobs finished on time, fair prices, and a hedge trim that waited until the nesting birds had fledged.</p>
+  </div>
+</section>
+
+<style>
+.proc-g{position:relative;margin-top:clamp(34px,6vw,72px)}
+.js .proc-g{padding-left:62px}
+.rope{position:absolute;left:0;top:0;width:44px;height:100%;overflow:visible}
+.rope path{fill:none;stroke-linecap:round}
+.rope .r0{stroke:var(--line);stroke-width:6}.rope .r1{stroke:var(--mark);stroke-width:6}.rope .r2{stroke:var(--bg);stroke-width:2;stroke-dasharray:1.5 7}
+.knot circle{fill:var(--bg);stroke:var(--dim);stroke-width:2;transition:fill .3s,stroke .3s}
+.knot text{font:700 12px var(--f);fill:var(--fg);transition:fill .3s}
+.knot.on circle{fill:var(--cta);stroke:var(--cta)}.knot.on text{fill:var(--ink)}
+.rope .cb{fill:var(--bg);stroke:var(--fg);stroke-width:2.5}
+.proc-l{display:grid;gap:clamp(36px,6vw,64px);max-width:560px}
+.proc-l h3{margin-bottom:8px;font:800 clamp(34px,8.4vw,56px)/.92 var(--f);font-stretch:62%;text-transform:uppercase}
+.proc-l p{max-width:40ch}
+.js .proc-l li{opacity:.5;transition:opacity .5s}.js .proc-l li.on{opacity:1}
+@media (min-width:900px){.proc-w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:start}.proc-w .h{position:sticky;top:120px}.proc-g{margin-top:0}}
+</style>
+<section class="sec proc" id="process" data-zone="ground">
+  <div class="wrap proc-w">
+    <h2 class="h" data-grow><span class="ln">First call</span><span class="ln">to last log</span></h2>
+    <div class="proc-g">
+      <svg class="rope" id="rope" aria-hidden="true"></svg>
+      <ol class="proc-l">
+        <li><h3>Get in touch</h3><p>Call, email or fill in the form. Tell us where the job is and what you're looking at.</p></li>
+        <li><h3>Site visit</h3><p>We come out at a time that suits you, look at the trees and talk through the options. The advice and the quote are free.</p></li>
+        <li><h3>The work</h3><p>Felling, dismantling, pruning or clearing, with the kit the site needs.</p></li>
+        <li><h3>The tidy-up</h3><p>Logs cut to size, mulch piled neatly, trimmings taken away.</p></li>
+        <li><h3>Extras, if you want them</h3><p>Firewood processed on site. Stump removed.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.areas{padding-top:0}
+.areas-g{display:grid;gap:36px}
+.areas-p{max-width:42ch;margin-top:22px}
+.areas-p+.areas-p{margin-top:14px;color:var(--dim)}
+.radar svg{width:100%;height:auto;overflow:visible}
+.radar figcaption{margin-top:10px}
+.radar .rg{fill:none;stroke:var(--line);stroke-width:1.2}
+.radar .ax{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 6}
+.radar .arr{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.radar .loch{fill:none;stroke:var(--dim);stroke-width:5;stroke-linecap:round;opacity:.55}
+.radar text{font:600 13px var(--f);font-stretch:118%;fill:var(--fg)}
+.radar .km{font-size:11px;fill:var(--dim)}
+.radar .pt{fill:var(--fg)}.radar .hq{fill:var(--mark)}
+.radar .pulse{fill:none;stroke:var(--mark);stroke-width:1.5;transform-box:fill-box;transform-origin:50% 50%;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(.5);opacity:1}to{transform:scale(2.8);opacity:0}}
+@media (min-width:900px){.areas-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px;align-items:center}}
+</style>
+<section class="sec areas" id="areas" data-zone="ground">
+  <div class="wrap areas-g">
+    <div>
+      <h2 class="h" data-grow><span class="ln">Out from</span><span class="ln">Inverness</span></h2>
+      <p class="areas-p">We're based in Inverness and work in Nairn, Aviemore, Fort Augustus, Skye and Moray, and across the Highlands and the North of Scotland.</p>
+      <p class="areas-p">Somewhere else? Ask. We've worked all over Scotland, and a quick message with the location gets you a straight answer.</p>
+    </div>
+    <figure class="radar">
+      <svg viewBox="-215 -180 430 360" role="img" aria-label="Chart of places we work, plotted by distance and direction from Inverness: Nairn, Moray, Aviemore, Fort Augustus and Skye.">
+        <circle class="rg" r="55"/><circle class="rg" r="110"/><circle class="rg" r="165"/>
+        <path class="ax" d="M-200 0H200M0-172V172"/>
+        <path class="loch" d="M-14 24L-60 82"/>
+        <text class="km" x="5" y="-59">25 km</text><text class="km" x="5" y="-114">50 km</text><text class="km" x="5" y="-169">75 km</text>
+        <text class="km" transform="translate(-21 68) rotate(-51.6)" text-anchor="middle">Loch Ness</text>
+        <circle class="pulse" r="9"/><circle class="hq" r="6"/><text x="-11" y="-10" text-anchor="end">Inverness</text>
+        <circle class="pt" cx="47" cy="-26" r="4"/><text x="55" y="-22">Nairn</text>
+        <circle class="pt" cx="119" cy="-42" r="4"/><text x="127" y="-38">Moray</text>
+        <circle class="pt" cx="53" cy="69" r="4"/><text x="61" y="73">Aviemore</text>
+        <circle class="pt" cx="-60" cy="82" r="4"/><text x="-66" y="100" text-anchor="end">Fort Augustus</text>
+        <path class="arr" d="M-150 10L-204 14M-204 14l11-7M-204 14l10 8"/><text x="-152" y="-2" text-anchor="end">Skye</text>
+        <path class="arr" d="M186-140V-166M186-166l-5 8M186-166l5 8"/><text class="km" x="186" y="-126" text-anchor="middle">N</text>
+      </svg>
+      <figcaption class="note">Straight-line distance from Inverness</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.contact{padding-top:0}
+.tel{display:block;container-type:inline-size;margin:clamp(20px,4vw,44px) 0 clamp(32px,5vw,64px);color:var(--mark);text-decoration:none;font-family:var(--f);font-stretch:62%;font-weight:900;line-height:.84}
+.contact-g{display:grid;gap:48px}
+.contact-d{display:grid;gap:20px;align-content:start}
+.contact-d dd{margin-top:4px;font:600 clamp(20px,4.8vw,26px)/1.25 var(--f);overflow-wrap:anywhere}
+form{display:grid;gap:22px;align-content:start}
+.form-h{font:800 clamp(30px,7.4vw,44px)/.94 var(--f);font-stretch:62%;text-transform:uppercase;text-wrap:balance}
+.fld label,.fld legend{display:block;margin-bottom:6px;padding:0;font:600 12px/1.4 var(--f);font-stretch:118%;color:var(--dim)}
+.fld input[type=text],.fld textarea{display:block;width:100%;padding:8px 0 10px;border:0;border-bottom:1.5px solid var(--dim);border-radius:0;background:transparent;font:500 19px/1.3 var(--f);color:var(--fg);resize:vertical}
+.fld input[type=text]:focus-visible,.fld textarea:focus-visible{outline:0;border-bottom-color:var(--mark);box-shadow:0 2px 0 var(--mark)}
+.err{margin-top:8px;font-size:14px;font-weight:600}
+.err::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--mark)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.picks label{position:relative;margin:0}
+.picks input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.picks span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--dim);border-radius:999px;font:600 13px/1 var(--f);font-stretch:112%;color:var(--fg);transition:background-color .2s,color .2s,border-color .2s}
+.picks input:checked+span{background:var(--cta);border-color:var(--cta);color:var(--ink)}
+.picks input:focus-visible+span{outline:2px solid var(--mark);outline-offset:3px}
+.q-out{display:grid;gap:14px;padding:20px;background:var(--card)}
+.q-out[hidden]{display:none}
+.q-out textarea{width:100%;padding:12px;border:1px solid var(--line);background:transparent;font:400 15px/1.45 var(--f);color:var(--fg);resize:vertical}
+.q-out .cta{margin-top:0}
+.ft{padding:44px 0 110px;border-top:1px solid var(--line)}
+.ft-g{display:grid;gap:18px}
+.ft-mark{display:block;height:76px;width:auto;max-width:220px;margin-bottom:16px;padding:8px;background:#F4F7F2}
+.ft-logo{font:800 clamp(40px,10vw,72px)/.88 var(--f);font-stretch:62%;text-transform:uppercase}
+.ft nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ft nav a{padding:4px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+@media (min-width:900px){.contact-g{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:80px}.ft{padding-bottom:56px}.ft-g{grid-template-columns:1fr 1fr;align-items:end}}
+</style>
+<section class="sec contact" id="contact" data-zone="ground">
+  <div class="wrap">
+    <h2 class="h" data-grow><span class="ln">Tell us about</span><span class="ln">the tree</span></h2>
+    <a class="tel" id="tel" href="tel:+447708366650" aria-label="Call 07708 366650"><span class="fit-l" style="--k:5.1" aria-hidden="true">07708 366650</span></a>
+    <div class="contact-g">
+      <dl class="contact-d">
+        <div><dt class="note">Email</dt><dd><a href="mailto:rhtreecontractors@gmail.com">rhtreecontractors@gmail.com</a></dd></div>
+        <div><dt class="note">Base</dt><dd>Inverness, working across the Highlands</dd></div>
+        <div><dt class="note">Cost of a quote</dt><dd>Nothing. Site surveys and quotes are free.</dd></div>
+        <div><dt class="note">Follow the work</dt><dd><a href="https://www.instagram.com/rhtreecontractors" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=100083097382341" target="_blank" rel="noopener">Facebook</a></dd></div>
+      </dl>
+      <form id="quote" novalidate>
+        <h3 class="form-h">Or write it down and we'll come back to you</h3>
+        <div class="fld"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name"><p class="err" id="q-name-err" hidden></p></div>
+        <div class="fld"><label for="q-contact">Phone or email</label><input id="q-contact" name="contact" type="text" autocomplete="tel"><p class="err" id="q-contact-err" hidden></p></div>
+        <div class="fld"><label for="q-where">Town or postcode</label><input id="q-where" name="where" type="text" autocomplete="postal-code"></div>
+        <fieldset class="fld"><legend>What needs doing?</legend>
+          <div class="picks">
+            <label><input type="checkbox" id="q-j1" name="job" value="Tree removal"><span>Tree removal</span></label>
+            <label><input type="checkbox" id="q-j2" name="job" value="Pruning"><span>Pruning</span></label>
+            <label><input type="checkbox" id="q-j3" name="job" value="Hedge trimming"><span>Hedge trimming</span></label>
+            <label><input type="checkbox" id="q-j4" name="job" value="Ground clearance"><span>Ground clearance</span></label>
+            <label><input type="checkbox" id="q-j5" name="job" value="Firewood"><span>Firewood</span></label>
+            <label><input type="checkbox" id="q-j6" name="job" value="Fencing"><span>Fencing</span></label>
+            <label><input type="checkbox" id="q-j7" name="job" value="Something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <div class="fld"><label for="q-msg">Anything else we should know?</label><textarea id="q-msg" name="msg" rows="3"></textarea></div>
+        <div><button class="btn" type="submit">Write my enquiry</button></div>
+        <div class="q-out" id="q-out" hidden>
+          <p id="q-status" role="status">Nothing has been sent yet. Copy the message or open it in your email app, or call 07708 366650.</p>
+          <textarea id="q-text" rows="9" readonly aria-label="Your enquiry, ready to send"></textarea>
+          <div class="cta"><button class="btn" type="button" id="q-copy">Copy message</button><a class="btn line" id="q-mail" href="mailto:rhtreecontractors@gmail.com">Open in email</a></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="ft">
+  <div class="wrap ft-g">
+    <div>
+      <img class="ft-mark" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/64b3ea181508753b7e7c606f_IMG_8654%201%20(1).svg" alt="" loading="lazy" onerror="this.remove()">
+      <p class="ft-logo">RH Tree Contractors</p>
+      <p>Tree surgery, hedges, clearance and fencing across the Highlands.</p>
+    </div>
+    <div>
+      <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#fencing">Fencing</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a href="#contact">Contact</a></nav>
+      <p class="note" style="margin-top:18px">© 2026 RH Tree Contractors, Inverness</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="chip lb-x" type="button" id="lbClose">Close</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-ft"><p class="lb-cap" id="lbCap"></p><div class="lb-nav"><button class="rnd" type="button" id="lbPrev" aria-label="Previous photo">&larr;</button><span class="note" id="lbCount"></span><button class="rnd" type="button" id="lbNext" aria-label="Next photo">&rarr;</button></div></div>
+</div>
+
+<script>
+/* Tree generator. No DOM. Units are metres, y is up, angles are measured from vertical. */
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function convexHull(P){
+  P=P.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+  var cross=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])},lo=[],up=[],i;
+  for(i=0;i<P.length;i++){while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],P[i])<=0)lo.pop();lo.push(P[i])}
+  for(i=P.length-1;i>=0;i--){while(up.length>=2&&cross(up[up.length-2],up[up.length-1],P[i])<=0)up.pop();up.push(P[i])}
+  lo.pop();up.pop();return lo.concat(up);
+}
+function inHull(H,x,y){for(var i=0,n=H.length;i<n;i++){var a=H[i],b=H[(i+1)%n];if((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0])<0)return false}return true}
+
+function buildTree(seed){
+  var R=mulberry(seed),S=[],MAXD=4,TH=16.2,STUMP=0.4,POLE=8,LIFT=5.2;
+  var clampf=function(v){return v<0?0:v>1?1:v};
+  var wAt=function(h){var f=Math.min(1,h/TH);return 0.9*Math.pow(1-f,0.85)+0.1+(h<1.2?(1.2-h)*0.2:0)};
+  function add(p,a,len,w,d){
+    var par=p>=0?S[p]:null,x0=par?par.rx1:0,y0=par?par.ry1:0;
+    var s={p:p,a:a,rel:par?a-par.a:a,len:len,w:w,d:d,rx0:x0,ry0:y0,rx1:x0+Math.sin(a)*len,ry1:y0+Math.cos(a)*len,dist:par?par.dist1:0,dist1:0,cut:Infinity,ck:null,x0:0,y0:0,x1:0,y1:0,ca:0,ph:0,flex:0};
+    s.dist1=s.dist+len;S.push(s);return S.length-1;
+  }
+  function limb(parent,ang,length,width,depth){
+    if(length<0.4)return;
+    var n=Math.max(2,Math.round(length/0.62)),sl=length/n,p=parent,a=ang,w=width,k,j,f,dir;
+    for(k=0;k<n;k++){
+      a+=(R()-.5)*0.2-a*(depth===1?0.04:0.02);
+      w=Math.max(0.014,width*(1-0.62*k/n));
+      p=add(p,a,sl,w,depth);
+      if(depth<MAXD&&k>0&&R()<(depth===1?0.5:depth===2?0.45:0.35)){
+        dir=R()<.5?-1:1;
+        limb(p,a+dir*(0.5+R()*0.45),length*(0.32+R()*0.26)*(1-0.3*k/n),w*0.62,depth+1);
+      }
+    }
+    if(depth<MAXD){f=R()<0.3?3:2;for(j=0;j<f;j++)limb(p,a+(j-(f-1)/2)*(0.6+R()*0.25)+(R()-.5)*0.15,length*(0.36+R()*0.2),Math.max(0.014,w*0.85),depth+1)}
+  }
+  /* trunk: a short stump piece, then even sections */
+  var trunk=[],p=-1,a=0,h=0,i=0,len;
+  while(h<TH-0.01){len=i===0?STUMP:0.75;a=a*0.8+(R()-.5)*0.05;p=add(p,i===0?0:a,len,wAt(h+len/2),0);trunk.push(p);h+=len;i++}
+  /* limbs */
+  var limbs=[],side=R()<.5?1:-1,k,j,s,hh,cnt,fr,L,ang,l;
+  for(k=1;k<trunk.length-1;k++){
+    s=S[trunk[k]];hh=s.ry1;if(hh<3)continue;
+    cnt=(hh>6.5&&hh<13.5&&R()<0.4)?2:1;
+    for(j=0;j<cnt;j++){
+      side=-side;
+      fr=clampf((hh-1.5)/(TH-0.3));L=5.1*Math.sin(Math.PI*Math.pow(fr,0.8))*(0.82+R()*0.3)+0.7;
+      ang=side*(1.3-0.9*clampf((hh-3)/(TH-3))+(R()-.5)*0.22);
+      l={s0:S.length,s1:0,side:side,hy:hh};
+      limb(trunk[k],ang,L,Math.min(s.w*0.5,0.06+L*0.04),1);l.s1=S.length;if(l.s1>l.s0)limbs.push(l);
+    }
+  }
+  var top=trunk[trunk.length-1],tuft={s0:S.length,s1:0};
+  for(j=-1;j<=1;j++)limb(top,j*0.55+(R()-.5)*0.2,2.0+R()*0.9,0.09,2);
+  tuft.s1=S.length;
+  /* sway, bounds, crown outline */
+  var n=S.length,maxDist=0,minX=1e9,maxX=-1e9,topY=0,pts=[],q;
+  for(i=0;i<n;i++){q=S[i];if(q.dist1>maxDist)maxDist=q.dist1;if(q.rx1<minX)minX=q.rx1;if(q.rx1>maxX)maxX=q.rx1;if(q.ry1>topY)topY=q.ry1;q.ph=q.rx0*0.33+q.ry0*0.21+R()*0.5;q.flex=q.d===0?0.0008:0.0035+0.004*q.d;if(q.d>=1)pts.push([q.rx1,q.ry1])}
+  var hull=convexHull(pts),cx=0,cy=0;for(i=0;i<hull.length;i++){cx+=hull[i][0];cy+=hull[i][1]}cx/=hull.length;cy/=hull.length;
+  var hull2=hull.map(function(v){return [cx+(v[0]-cx)*0.8,cy+(v[1]-cy)*0.8]});
+  /* crown reduction: anything outside the reduced outline is cut, in a sweep around the crown */
+  var mx,my;
+  for(i=0;i<n;i++){q=S[i];if(q.d<1)continue;mx=(q.rx0+q.rx1)/2;my=(q.ry0+q.ry1)/2;if(!inHull(hull2,mx,my))q.cut=0.06+0.5*((Math.atan2(mx-cx,my-cy)+Math.PI)/(2*Math.PI))}
+  for(i=0;i<n;i++){q=S[i];if(q.p>=0&&S[q.p].cut<q.cut)q.cut=S[q.p].cut}
+  var lab=hull2[0];for(i=1;i<hull2.length;i++)if(hull2[i][0]+hull2[i][1]>lab[0]+lab[1])lab=hull2[i];
+  /* crown lift (low limbs) and dismantling chunks (everything else above the pole) */
+  var lifts=[],chunks=[],z,o;
+  limbs.forEach(function(lm){
+    if(lm.hy<LIFT){o={s0:lm.s0,side:lm.side,t0:0};lifts.push(o)}else{o={s0:lm.s0,side:lm.side,stem:false,py:S[lm.s0].ry0};chunks.push(o)}
+    for(z=lm.s0;z<lm.s1;z++)S[z].ck=o;
+  });
+  lifts.forEach(function(lf,ix){lf.t0=0.62+0.2*ix/Math.max(1,lifts.length-1)});
+  var kp=1;while(kp<trunk.length-1&&S[trunk[kp]].ry1<POLE)kp++;
+  for(k=kp+1;k<trunk.length;k+=2){s=S[trunk[k]];o={s0:trunk[k],side:(chunks.length%2?1:-1),stem:true,py:s.ry0};chunks.push(o);s.ck=o;if(k+1<trunk.length)S[trunk[k+1]].ck=o}
+  var topC=S[top].ck;for(z=tuft.s0;z<tuft.s1;z++)S[z].ck=topC;
+  chunks.sort(function(u,v){return (v.py-u.py)||((u.stem?1:0)-(v.stem?1:0))});
+  chunks.forEach(function(c,ix){c.t0=0.03+0.8*ix/chunks.length;c.dur=0.17;c.tilt=(c.side||1)*(c.stem?0.14:0.34)});
+  return {S:S,trunk:trunk,chunks:chunks,lifts:lifts,hull2:hull2,lab:lab,minX:minX,maxX:maxX,midX:(minX+maxX)/2,span:maxX-minX,top:topY,poleH:S[trunk[kp]].ry1,stump:STUMP,maxDist:maxDist,wAt:wAt};
+}
+(() => {
+'use strict';
+const root = document.documentElement;
+root.classList.add('js');
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const FONT = px => `600 expanded ${px}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+const TAU = Math.PI * 2;
+let VW = innerWidth, VH = innerHeight, vel = 0;
+
+/* ---------- live palette: canvases read the zone colours from these probes ---------- */
+const probe = document.createElement('div');
+probe.setAttribute('aria-hidden', 'true');
+probe.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+probe.innerHTML = '<i style="color:var(--fg)"></i><i style="color:var(--bg)"></i><i style="color:var(--mark)"></i><i style="color:var(--dim)"></i>';
+document.body.appendChild(probe);
+const pcs = Array.from(probe.children, e => getComputedStyle(e));
+const pal = { fg: '#12332A', bg: '#E3E8E2', mark: '#187A3A', dim: '#4C6158' };
+const readPal = () => { pal.fg = pcs[0].color || pal.fg; pal.bg = pcs[1].color || pal.bg; pal.mark = pcs[2].color || pal.mark; pal.dim = pcs[3].color || pal.dim; };
+
+/* ---------- scroll engine: a module only runs while its element is near the viewport ---------- */
+const mods = [];
+const io = new IntersectionObserver(es => { for (const e of es) { const m = mods.find(x => x.el === e.target); if (m) m.on = e.isIntersecting; } }, { rootMargin: '25% 0px 25% 0px' });
+const mod = (el, fn) => { if (!el) return; mods.push({ el, fn, on: false }); io.observe(el); };
+
+function fitCanvas(cv) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv._w !== w || cv._h !== h || cv._d !== dpr) { cv._w = w; cv._h = h; cv._d = dpr; cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr)); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx;
+}
+function tag(ctx, txt, x, y, a, align) {
+  if (a <= 0.01) return;
+  const w = ctx.measureText(txt).width, x0 = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+  ctx.globalAlpha = a * 0.82; ctx.fillStyle = pal.bg; ctx.fillRect(x0 - 3, y - 8, w + 6, 16);
+  ctx.globalAlpha = a; ctx.fillStyle = pal.fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x0, y + .5);
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function blob(ctx, P) { const n = P.length; ctx.beginPath(); ctx.moveTo((P[n - 1][0] + P[0][0]) / 2, (P[n - 1][1] + P[0][1]) / 2); for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n]; ctx.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } ctx.closePath(); }
+
+/* ---------- zones, height readout, header ---------- */
+const zoneEls = $$('[data-zone]');
+const ZN = { sky: 'Crown', canopy: 'Canopy', stem: 'Stem', ground: 'Ground' };
+const altz = $('#altz'), altf = $('#altf'), hd = $('#hd');
+let zoneTops = [], docH = 1, curZone = 'sky', altP = -1, atTop = null, hdY = 0, menuOpen = false;
+function measure() {
+  VW = innerWidth; VH = innerHeight;
+  const y = scrollY;
+  zoneTops = zoneEls.map(e => ({ z: e.dataset.zone, top: e.getBoundingClientRect().top + y }));
+  docH = Math.max(1, root.scrollHeight - VH);
+}
+function globalTick() {
+  const y = scrollY, line = y + VH * 0.6;
+  let z = 'sky';
+  for (const t of zoneTops) if (t.top <= line) z = t.z;
+  if (z !== curZone) { curZone = z; root.dataset.zone = z; altz.textContent = ZN[z]; }
+  const p = Math.round(clamp(y / docH) * 500) / 500, top = y < 120;
+  if (p !== altP) { altP = p; altf.style.transform = `scaleY(${p})`; }
+  if (top !== atTop) { atTop = top; root.classList.toggle('at-top', top); }
+  if (!menuOpen) { if (y > 260 && y > hdY + 4) hd.classList.add('is-up'); else if (y < hdY - 4 || y <= 260) hd.classList.remove('is-up'); }
+  hdY = y;
+}
+
+/* ---------- headline lines fitted to the measure ---------- */
+function fitAll() {
+  for (const l of $$('.fit-l')) {
+    for (const sp of l.children) { sp.style.fontVariationSettings = ''; sp._w = 0; }
+    const box = l.parentElement.clientWidth, w = l.getBoundingClientRect().width, k0 = parseFloat(getComputedStyle(l).getPropertyValue('--k'));
+    if (box > 0 && w > 0 && k0 > 0) l.style.setProperty('--k', (k0 * w / box * 1.006).toFixed(4));
+  }
+}
+const heroLines = $$('#fit .fit-l');
+let grow = (RM || scrollY > 40) ? 1 : 0;
+function intro() {
+  if (RM) return;
+  const start = performance.now();
+  const step = now => {
+    const t = (now - start) / 1000;
+    heroLines.forEach((l, i) => { l.style.fontVariationSettings = `"wght" ${Math.round(220 + 580 * easeOut(clamp((t - i * .13) / .95)))}`; });
+    if (t < 1.35) requestAnimationFrame(step); else heroLines.forEach(l => { l.style.fontVariationSettings = ''; });
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- section headings put on weight as they arrive ---------- */
+$$('[data-grow]').forEach(h => {
+  const lines = $$('.ln', h);
+  mod(h, () => {
+    const p = RM ? 1 : clamp((VH * 0.98 - h.getBoundingClientRect().top) / (VH * 0.5));
+    lines.forEach((l, i) => {
+      const w = Math.round(190 + 610 * easeOut(clamp(p * 1.4 - i * 0.16)));
+      if (l._w !== w) { l._w = w; l.style.fontVariationSettings = w >= 800 ? '' : `"wght" ${w}`; }
+    });
+  });
+});
+
+/* ---------- statement text inks in word by word ---------- */
+$$('[data-ink]').forEach(p => {
+  const words = p.textContent.trim().split(/\s+/);
+  p.textContent = '';
+  const spans = words.map(w => { const s = document.createElement('span'); s.textContent = w; p.append(s, ' '); return s; });
+  mod(p, () => {
+    const r = p.getBoundingClientRect(), t = RM ? 1 : clamp((VH * 0.92 - r.top) / (r.height + VH * 0.42)), n = spans.length;
+    spans.forEach((s, i) => { const v = (0.22 + 0.78 * clamp(t * (n + 8) - i)).toFixed(2); if (s._o !== v) { s._o = v; s.style.opacity = v; } });
+  });
+});
+
+/* ---------- bands of type that travel with the scroll ---------- */
+const mqs = $$('.mq').map(mq => ({ mq, t: $('.mq-t', mq), html: $('.mq-t', mq).innerHTML, dir: +mq.dataset.dir || -1, w: 1 }));
+function marqueeSetup() {
+  for (const m of mqs) {
+    m.t.innerHTML = m.html;
+    m.w = m.t.getBoundingClientRect().width || 1;
+    m.t.innerHTML = m.html + m.html.replace(/<span/g, '<span aria-hidden="true"').repeat(Math.ceil(VW * 1.3 / m.w) + 1);
+  }
+}
+mqs.forEach(m => mod(m.mq, () => {
+  let x = ((VH - m.mq.getBoundingClientRect().top) * 0.5 * m.dir) % m.w;
+  if (x > 0) x -= m.w;
+  m.t.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${RM ? 0 : clamp(-vel * 0.16, -6, 6).toFixed(2)}deg)`;
+}));
+
+/* ---------- services: each row demonstrates itself ---------- */
+(function services() {
+  const rows = $$('.svc'); if (!rows.length) return;
+  if (FINE) { rows.forEach(r => { r.addEventListener('pointerenter', () => r.classList.add('is-on')); r.addEventListener('pointerleave', () => r.classList.remove('is-on')); }); return; }
+  let cur = null;
+  mod($('.svc-list'), () => {
+    let best = null, bd = 1e9;
+    for (const r of rows) { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - VH * 0.5); if (d < bd) { bd = d; best = r; } }
+    if (bd > VH * 0.42) best = null;
+    if (best !== cur) { if (cur) cur.classList.remove('is-on'); cur = best; if (cur) cur.classList.add('is-on'); }
+  });
+})();
+
+/* ---------- the tree ---------- */
+(function treeModule() {
+  const stage = $('#stage'), cv = $('#tree'); if (!cv || typeof buildTree !== 'function') return;
+  const T = buildTree(36), S = T.S, n = S.length, st = S[0];
+  const steps = $$('.step[data-step]'), tt = [0, 0, 0, 0], ts = [0, 0, 0, 0];
+  const thin = [[], [], [], [], [], [], [], []];
+  const rnd = mulberry(3);
+  const dust = Array.from({ length: 14 }, () => [rnd(), rnd(), rnd()]);
+  const mulch = Array.from({ length: 110 }, () => { const a = rnd() * Math.PI, r = Math.sqrt(rnd()); return [Math.cos(a) * r, Math.sin(a) * r]; });
+  const Lp = T.poleH - st.len, NL = 10, ll = Lp / NL, LR = 0.37;
+  let gust = 0, gustT = 0, shake = 0, prevT3 = 0;
+  stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') gustT = clamp(gustT + e.movementX * 0.02, -3.5, 3.5); }, { passive: true });
+
+  mod(stage, (now, dt) => {
+    const ctx = fitCanvas(cv), cw = cv._w, ch = cv._h; if (cw < 20 || ch < 20) return;
+    const mobile = VW < 900;
+
+    /* progress of the four stages, eased toward the scroll position */
+    const sb = stage.getBoundingClientRect().bottom, start = VH * 0.96, end = mobile ? Math.min(sb + 24, VH * 0.72) : VH * 0.24;
+    steps.forEach((el, i) => {
+      tt[i] = clamp((start - el.getBoundingClientRect().top) / Math.max(80, start - end));
+      ts[i] = RM ? tt[i] : ts[i] + (tt[i] - ts[i]) * 0.12;
+      if (Math.abs(tt[i] - ts[i]) < 0.0004) ts[i] = tt[i];
+    });
+    const t1 = ts[0], t2 = ts[1], t3 = ts[2], t4 = ts[3];
+    if (grow < 1) grow = Math.min(1, grow + dt / 2300);
+    const G = grow >= 1 ? 1e9 : easeIO(grow) * T.maxDist;
+
+    /* camera: closes in on the ground as the tree comes down */
+    const padT = mobile ? 62 : 104, padB = mobile ? 26 : 88;
+    const fit = (vh, vw) => Math.min((ch - padT - padB) / vh, (cw - 30) / vw);
+    const SA = fit(T.top + 0.5, T.span + 1.6), SB = fit(15.5, T.span + 1.6), SC = fit(T.poleH + 2.4, T.poleH + 3.6), SD = fit(8.2, T.poleH + 5.4), edge = mobile ? 34 : 46;
+    const e2 = smooth(.35, 1, t2), e3 = smooth(0, .3, t3), e4 = smooth(0, .4, t4);
+    const Sc = lerp(lerp(lerp(SA, SB, e2), SC, e3), SD, e4);
+    const ox = lerp(lerp(lerp(cw * .5 - T.midX * SA + (mobile ? 6 : 0), cw * .48, e2), edge + 1.6 * SC, e3), edge + 1.5 * SD, e4);
+    const oy = ch - padB;
+    const X = x => ox + x * Sc, Y = y => oy - y * Sc;
+
+    if (!RM && prevT3 < 0.78 && t3 >= 0.78 && tt[2] > ts[2]) shake = 1;
+    prevT3 = t3; shake *= 0.86;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.save();
+    if (shake > 0.03) ctx.translate((Math.random() - .5) * 7 * shake, (Math.random() - .5) * 5 * shake);
+    ctx.lineJoin = 'round';
+
+    /* ground and height staff */
+    ctx.strokeStyle = pal.fg; ctx.lineCap = 'butt';
+    ctx.globalAlpha = .6; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mobile ? 10 : 0, oy + .5); ctx.lineTo(cw - (mobile ? 10 : 28), oy + .5); ctx.stroke();
+    ctx.globalAlpha = .22; ctx.beginPath(); for (let x = mobile ? 16 : 6; x < cw - 34; x += 13) { ctx.moveTo(x, oy + 2); ctx.lineTo(x - 5, oy + 8); } ctx.stroke();
+    const sx = mobile ? 12 : 22, topM = Math.floor((oy - padT * 0.8) / Sc);
+    ctx.font = FONT(mobile ? 9.5 : 11);
+    ctx.globalAlpha = .5; ctx.beginPath();
+    for (let m = 0; m <= topM; m++) { if (Sc < 7 && m % 5) continue; const yy = Math.round(Y(m)) + .5, big = m % 5 === 0; ctx.moveTo(sx, yy); ctx.lineTo(sx + (big ? 9 : 4), yy); }
+    ctx.stroke();
+    ctx.globalAlpha = 1; ctx.fillStyle = pal.dim; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    for (let m = 0; m <= topM; m += 5) ctx.fillText(m + (m === 0 ? ' m' : ''), sx + 13, Y(m) - (m === 0 ? 8 : 0));
+
+    /* forward kinematics with wind */
+    const sec = now * 0.001, standing = 1 - smooth(0.12, 0.26, t3);
+    gust += (gustT - gust) * 0.07; gustT *= 0.93; if (!RM) gustT = clamp(gustT + vel * 0.005, -3.5, 3.5);
+    const amp = RM ? 0 : standing * (0.6 + 0.4 * Math.sin(sec * 0.31) * Math.sin(sec * 0.13 + 2)), gg = RM ? 0 : standing * gust * 2.4;
+    for (let i = 0; i < n; i++) {
+      const s = S[i], par = s.p >= 0 ? S[s.p] : null;
+      s.ca = (par ? par.ca : 0) + s.rel + s.flex * (amp * Math.sin(sec * 1.3 + s.ph) + gg);
+      if (par) { s.x0 = par.x1; s.y0 = par.y1; } else { s.x0 = 0; s.y0 = 0; }
+      s.x1 = s.x0 + Math.sin(s.ca) * s.len; s.y1 = s.y0 + Math.cos(s.ca) * s.len;
+    }
+
+    /* pieces being lowered: low limbs during the crown lift, everything else during dismantling */
+    for (const l of T.lifts) {
+      const u = (t1 - l.t0) / 0.22, s0 = S[l.s0]; l.u = u; l.cx = s0.x0; l.cy = s0.y0;
+      if (u > 0 && u < 1) { const a = l.side * u * 0.8; l.sin = Math.sin(a); l.cos = Math.cos(a); l.dx = l.side * u * 0.9; l.dy = -u * u * Math.max(0, l.cy - 0.4); l.al = 1 - u * u * u; }
+    }
+    let rig = null;
+    for (const c of T.chunks) {
+      const u = (t2 - c.t0) / c.dur, s0 = S[c.s0]; c.u = u; c.cx = s0.x0; c.cy = s0.y0;
+      if (u > 0 && u < 1) {
+        const k = Math.min(1, u / 0.2), v = u < 0.2 ? 0 : (u - 0.2) / 0.8, ev = easeIO(v), a = c.tilt * easeOut(k);
+        c.sin = Math.sin(a); c.cos = Math.cos(a);
+        c.dx = c.side * (c.stem ? 0.9 : 2) * ev + Math.sin(v * 8) * 0.16 * (1 - v);
+        c.dy = -ev * Math.max(0, c.cy - 0.7);
+        c.al = v > 0.8 ? 1 - (v - 0.8) / 0.2 : 1;
+      }
+      if (u < 1 && !rig) rig = c;
+    }
+
+    /* the pole falls about the top of the stump */
+    const hx = st.x1, hy = st.y1, q = clamp((t3 - 0.24) / 0.54);
+    let th = Math.PI / 2 * Math.pow(q, 2.4);
+    if (t3 > 0.78) { const b = clamp((t3 - 0.78) / 0.22); th = Math.PI / 2 - 0.07 * Math.sin(b * Math.PI) * (1 - b); }
+    const fsn = Math.sin(th), fcs = Math.cos(th), logsOn = t4 > 0.002;
+
+    /* draw every segment in its current state */
+    for (let b = 0; b < thin.length; b++) thin[b].length = 0;
+    ctx.strokeStyle = pal.fg;
+    for (let i = 0; i < n; i++) {
+      const s = S[i]; if (s.dist >= G) continue;
+      let x0 = s.x0, y0 = s.y0, x1 = s.x1, y1 = s.y1, al = 1;
+      if (s.dist1 > G) { const f = (G - s.dist) / s.len; x1 = x0 + (x1 - x0) * f; y1 = y0 + (y1 - y0) * f; }
+      if (s.cut < t1) { const u = (t1 - s.cut) / 0.15; if (u >= 1) continue; const d = u * u * 4.5; y0 -= d; y1 -= d; al = 1 - u; }
+      else if (s.ck) {
+        const c = s.ck; if (c.u >= 1) continue;
+        if (c.u > 0) {
+          let rx = x0 - c.cx, ry = y0 - c.cy; x0 = c.cx + rx * c.cos + ry * c.sin + c.dx; y0 = c.cy - rx * c.sin + ry * c.cos + c.dy;
+          rx = x1 - c.cx; ry = y1 - c.cy; x1 = c.cx + rx * c.cos + ry * c.sin + c.dx; y1 = c.cy - rx * c.sin + ry * c.cos + c.dy; al = c.al;
+        }
+      } else if (i > 0) {
+        if (logsOn) continue;
+        if (th > 0) {
+          let rx = x0 - hx, ry = y0 - hy; x0 = hx + rx * fcs + ry * fsn; y0 = hy - rx * fsn + ry * fcs;
+          rx = x1 - hx; ry = y1 - hy; x1 = hx + rx * fcs + ry * fsn; y1 = hy - rx * fsn + ry * fcs;
+        }
+      }
+      const lw = Math.max(0.75, s.w * Sc);
+      if (al > 0.995 && lw < 3.6 && s.d > 0) thin[Math.min(7, Math.max(1, Math.round(lw * 2)))].push(X(x0), Y(y0), X(x1), Y(y1));
+      else { ctx.globalAlpha = al; ctx.lineWidth = lw; ctx.lineCap = i < 2 ? 'butt' : 'round'; ctx.beginPath(); ctx.moveTo(X(x0), Y(y0)); ctx.lineTo(X(x1), Y(y1)); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1; ctx.lineCap = 'round';
+    for (let b = 1; b < thin.length; b++) {
+      const a = thin[b]; if (!a.length) continue;
+      ctx.lineWidth = b / 2; ctx.beginPath();
+      for (let j = 0; j < a.length; j += 4) { ctx.moveTo(a[j], a[j + 1]); ctx.lineTo(a[j + 2], a[j + 3]); }
+      ctx.stroke();
+    }
+
+    /* stage 1: the target crown and the lift line */
+    if (t1 > 0.005 && t2 < 0.15) {
+      const a = smooth(0.005, 0.08, t1) * (1 - smooth(0.02, 0.15, t2));
+      const ar = a * (1 - smooth(0.6, 0.74, t1));
+      if (ar > 0.01) {
+        ctx.globalAlpha = ar; ctx.strokeStyle = pal.mark; ctx.lineWidth = 1.3; ctx.setLineDash([6, 5]); ctx.beginPath();
+        T.hull2.forEach((p, i) => { if (i) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); });
+        ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+        tag(ctx, 'Crown reduction', Math.min(X(T.lab[0]) + 8, cw - 8), Y(T.lab[1]) - 12, ar, X(T.lab[0]) + 120 > cw ? 'right' : 'left');
+      }
+      const al2 = a * smooth(0.52, 0.64, t1);
+      if (al2 > 0.01) {
+        const dxm = T.minX + 0.6;
+        ctx.globalAlpha = al2; ctx.strokeStyle = pal.mark; ctx.lineWidth = 1.3; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(X(T.minX), Y(5.2)); ctx.lineTo(X(T.maxX), Y(5.2)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(X(dxm), Y(0)); ctx.lineTo(X(dxm), Y(5.2));
+        ctx.moveTo(X(dxm) - 4, Y(0) - 6); ctx.lineTo(X(dxm), Y(0)); ctx.lineTo(X(dxm) + 4, Y(0) - 6);
+        ctx.moveTo(X(dxm) - 4, Y(5.2) + 6); ctx.lineTo(X(dxm), Y(5.2)); ctx.lineTo(X(dxm) + 4, Y(5.2) + 6); ctx.stroke();
+        tag(ctx, 'Crown lift, 5 m clear', X(dxm) + 9, Y(2.6), al2, 'left');
+      }
+    }
+
+    /* stage 2: lowering lines and the climber working down the stem */
+    if (t2 > 0.01 && t2 < 1) {
+      ctx.strokeStyle = pal.mark; ctx.lineWidth = 1.4;
+      for (const c of T.chunks) if (c.u > 0 && c.u < 1) { ctx.globalAlpha = c.al; ctx.beginPath(); ctx.moveTo(X(c.cx), Y(c.cy)); ctx.lineTo(X(c.cx + c.dx), Y(c.cy + c.dy)); ctx.stroke(); }
+      const a = smooth(0.01, 0.06, t2) * (1 - smooth(0.93, 1, t2)), c = rig || T.chunks[T.chunks.length - 1];
+      const px = X(c.cx) - (0.45 * Sc + 7), py = Y(c.cy) + 2;
+      ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(X(c.cx), py - 5); ctx.stroke();
+      ctx.fillStyle = pal.mark; ctx.beginPath(); ctx.arc(px, py, mobile ? 3.6 : 4.8, 0, TAU); ctx.fill();
+      tag(ctx, 'Climber', px - 9, py, a, 'right');
+    }
+
+    /* stage 3: wedge cut, direction of fall, pull line, dust */
+    if (t3 > 0.01 && t3 < 0.32) {
+      const a = smooth(0.01, 0.08, t3) * (1 - smooth(0.24, 0.32, t3)), w0 = st.w * 0.5;
+      ctx.globalAlpha = a; ctx.fillStyle = pal.bg; ctx.strokeStyle = pal.mark; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.moveTo(X(hx + w0 + 0.06), Y(hy + 0.46)); ctx.lineTo(X(hx - w0 * 0.1), Y(hy + 0.04)); ctx.lineTo(X(hx + w0 + 0.06), Y(hy - 0.08)); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    if (t3 > 0.01 && t3 < 0.8) {
+      const a = smooth(0.02, 0.12, t3) * (1 - smooth(0.6, 0.8, t3));
+      ctx.globalAlpha = a; ctx.strokeStyle = pal.mark; ctx.lineWidth = 1.2; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.arc(X(hx), Y(hy), Lp * Sc, -Math.PI / 2, 0); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(X(hx + Lp * fsn), Y(hy + Lp * fcs)); ctx.lineTo(X(hx + Lp + 1.5), Y(0)); ctx.stroke();
+      tag(ctx, 'Direction of fall', X(hx + Lp * 0.72) + 8, Y(hy + Lp * 0.72) - 10, a, X(hx + Lp * 0.72) + 130 > cw ? 'right' : 'left');
+    }
+    if (t3 > 0.78 && t3 < 1) {
+      const b = (t3 - 0.78) / 0.22; ctx.fillStyle = pal.fg; ctx.globalAlpha = (1 - b) * 0.2;
+      for (const d of dust) { ctx.beginPath(); ctx.arc(X(hx + 0.6 + d[0] * Lp), Y(0.15 + b * (0.5 + d[1] * 1.4)), (0.12 + b * (0.35 + d[2] * 0.55)) * Sc, 0, TAU); ctx.fill(); }
+    }
+    if (t3 > 0.3) { ctx.globalAlpha = smooth(0.3, 0.4, t3); ctx.strokeStyle = pal.mark; ctx.lineWidth = 2; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(X(hx - st.w * .5), Y(hy)); ctx.lineTo(X(hx + st.w * .5), Y(hy)); ctx.stroke(); ctx.lineCap = 'round'; }
+
+    /* stage 4: the stem is cross-cut and stacked */
+    if (logsOn) {
+      const cxS = hx + 0.5 * Lp, slots = [];
+      for (let row = 4, yy = LR; row > 0; row--, yy += LR * 1.74) for (let j = 0; j < row; j++) slots.push([cxS + (j - (row - 1) / 2) * 2 * LR, yy]);
+      for (let k = 0; k < NL; k++) {
+        const j = NL - 1 - k;
+        const gap = smooth(0.02 + 0.02 * k, 0.07 + 0.02 * k, t4) * 0.09;
+        const m = easeIO(smooth(0.3 + 0.058 * j, 0.42 + 0.058 * j, t4));
+        const wk = T.wAt(st.len + (k + .5) * ll);
+        const cxm = lerp(hx + (k + .5) * ll + k * gap, slots[j][0], m), cym = lerp(hy, slots[j][1], m) + Math.sin(m * Math.PI) * 1.3;
+        const w = lerp(ll, 2 * LR, m) * Sc, h = lerp(wk, 2 * LR, m) * Sc;
+        rr(ctx, X(cxm) - w / 2, Y(cym) - h / 2, w, h, Math.min(lerp(1.5, LR * Sc, m), w / 2, h / 2));
+        ctx.globalAlpha = 1; ctx.fillStyle = pal.fg; ctx.fill();
+        if (m > 0.6) { ctx.globalAlpha = (m - .6) / .4; ctx.strokeStyle = pal.bg; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X(cxm), Y(cym), LR * Sc * .64, 0, TAU); ctx.moveTo(X(cxm) + LR * Sc * .3, Y(cym)); ctx.arc(X(cxm), Y(cym), LR * Sc * .3, 0, TAU); ctx.stroke(); }
+      }
+      if (t4 > 0.45) {
+        const a = smooth(0.45, 0.95, t4), mx = hx + Lp + 1.3, nm = Math.floor(mulch.length * a);
+        ctx.fillStyle = pal.fg; ctx.globalAlpha = .85;
+        for (let j = 0; j < nm; j++) { const d = mulch[j]; ctx.beginPath(); ctx.arc(X(mx + d[0] * 1.25), Y(0.07 + d[1] * 0.85), Math.max(.8, 0.04 * Sc), 0, TAU); ctx.fill(); }
+        tag(ctx, 'Mulch piled', X(mx), oy + 14, a, 'center');
+      }
+      tag(ctx, 'Logs cut to size', X(cxS), oy + 14, smooth(.86, 1, t4), 'center');
+      tag(ctx, 'Stump optional', X(hx), oy + 14, smooth(.86, 1, t4), 'center');
+    }
+    ctx.restore();
+  });
+})();
+
+/* ---------- growth rings ---------- */
+(function ringsModule() {
+  const cv = $('#rings'); if (!cv) return;
+  const rnd = mulberry(11), N = 10;
+  const wob = Array.from({ length: 6 }, (_, j) => [rnd() * TAU, (0.6 + rnd() * 0.8) / (1 + j * 0.6)]);
+  const rad = (k, th) => { let d = 0; for (let j = 0; j < wob.length; j++) d += Math.sin(th * (j + 1) + wob[j][0]) * wob[j][1]; return (0.07 + 0.93 * Math.pow(k / (N + 0.55), 0.9)) * (1 + d * 0.03 * (0.35 + 0.65 * k / N)); };
+  const ring = (ctx, cx, cy, R, k, frac, a0) => {
+    const steps = Math.max(8, Math.round(150 * frac)); ctx.beginPath();
+    for (let i = 0; i <= steps; i++) { const th = a0 + frac * TAU * i / steps, r = rad(k, th) * R, x = cx + Math.cos(th) * r, y = cy + Math.sin(th) * r; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke();
+  };
+  mod(cv, () => {
+    const ctx = fitCanvas(cv), w = cv._w, h = cv._h; if (w < 20) return;
+    const p = RM ? 1 : clamp((VH * 0.95 - cv.getBoundingClientRect().top) / (VH * 0.78));
+    const R = Math.min(w, h) * 0.47, cx = w / 2, cy = h / 2, P = p * (N + 2.4);
+    ctx.clearRect(0, 0, w, h); ctx.save(); ctx.translate(cx, cy); ctx.rotate((p - 1) * 0.5); ctx.translate(-cx, -cy); ctx.lineCap = 'round';
+    for (let k = 1; k <= N; k++) {
+      const pr = clamp(P - (k - 1) * 1.05); if (pr <= 0) break;
+      const e = easeIO(pr), a0 = -1.2 + k * 0.7;
+      ctx.strokeStyle = pal.fg; ctx.globalAlpha = .22; ctx.lineWidth = 1; ring(ctx, cx, cy, R, k - 0.5, e, a0 + 1);
+      ctx.strokeStyle = k === N ? pal.mark : pal.fg; ctx.globalAlpha = k === N ? 1 : .82; ctx.lineWidth = k === N ? 2.4 : 1.5; ring(ctx, cx, cy, R, k, e, a0);
+    }
+    const pb = clamp(P - N * 1.05 - 0.5);
+    if (pb > 0) { ctx.strokeStyle = pal.fg; ctx.globalAlpha = 1; ctx.lineWidth = Math.max(4, R * 0.035); ring(ctx, cx, cy, R, N + 0.5, easeIO(pb), 0.4); }
+    ctx.globalAlpha = .5 * smooth(.15, .5, p); ctx.strokeStyle = pal.fg; ctx.lineWidth = 1; ctx.beginPath();
+    ctx.moveTo(cx + 5, cy + 2); ctx.lineTo(cx + R * rad(4.2, 0.3) * Math.cos(0.3), cy + R * rad(4.2, 0.3) * Math.sin(0.3));
+    ctx.moveTo(cx - 4, cy - 3); ctx.lineTo(cx + R * rad(2.6, 3.6) * Math.cos(3.6), cy + R * rad(2.6, 3.6) * Math.sin(3.6)); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.fillStyle = pal.mark; ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, TAU); ctx.fill();
+    ctx.font = FONT(w < 420 ? 9 : 10.5); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = pal.fg;
+    const th = -0.62;
+    for (let k = 1; k <= N; k++) {
+      const pr = clamp(P - (k - 1) * 1.05 - 0.8); if (pr <= 0) break;
+      const rm = (rad(k, th) + rad(k - 1, th)) / 2 * R;
+      ctx.globalAlpha = pr; ctx.fillText(String(k), cx + Math.cos(th) * rm, cy + Math.sin(th) * rm);
+    }
+    ctx.restore();
+  });
+})();
+
+/* ---------- counting numerals ---------- */
+(function counters() {
+  if (RM) return;
+  const cio = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      cio.unobserve(e.target);
+      const el = e.target, n = +el.dataset.count, suf = el.dataset.suffix || '', s = performance.now();
+      const step = now => { const t = clamp((now - s) / 1400); el.textContent = Math.round(n * easeOut(t)) + suf; if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: .6 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+})();
+
+/* ---------- the roadside job: scrolling works along 180 m of road ---------- */
+(function roadModule() {
+  const sec = $('#work'), cv = $('#road'); if (!cv) return;
+  const rT = $('#rTrees'), rH = $('#rHedge'), M = 180, rnd = mulberry(21);
+  const trees = Array.from({ length: 40 }, (_, i) => ({ x: 3 + (i + .5) * 4.35 + (rnd() - .5) * 1.8, h: 9.6 + rnd() * 4, rw: 2.9 + rnd() * 1.4, b0: 1.6 + rnd() * 1.2, b1: 5.3 + rnd() * 0.9, sd: rnd() * 200 }));
+  const tr = mulberry(5), tb = Array.from({ length: 256 }, () => tr());
+  const N1 = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(tb[i & 255], tb[(i + 1) & 255], u); };
+  const hedgeBefore = x => 2.3 + 1.0 * N1(x * 0.33 + 7) + 0.45 * N1(x * 1.9 + 3);
+  let ps = -1, lastT = -1, lastH = -1;
+  mod(sec, () => {
+    const ctx = fitCanvas(cv), W = cv._w, H = cv._h; if (W < 20 || H < 20) return;
+    const r = sec.getBoundingClientRect(), pt = clamp(-r.top / Math.max(1, r.height - VH));
+    ps = (RM || ps < 0) ? pt : ps + (pt - ps) * 0.14; if (Math.abs(pt - ps) < 0.0004) ps = pt;
+    const p = ps, pxm = Math.max(6.4, W / 62), cam = Math.max(0, (M + 12) * pxm - W) * easeIO(p), front = lerp(-8, M + 10, p);
+    const gy = H - 28, vy = (gy - 14) / 15.2, X = m => (m + 6) * pxm - cam, Y = m => gy - m * vy;
+    const m0 = cam / pxm - 12, m1 = (cam + W) / pxm;
+    ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    /* far ridge, slower than the road */
+    ctx.strokeStyle = pal.dim; ctx.globalAlpha = .4; ctx.lineWidth = 1; ctx.beginPath();
+    for (let sx = 0; sx <= W + 10; sx += 10) { const wx = (cam * 0.3 + sx) / pxm, yy = Y(9.5 + 4.6 * N1(wx * 0.045 + 9) + 1.2 * N1(wx * 0.17 + 40)); if (sx) ctx.lineTo(sx, yy); else ctx.moveTo(sx, yy); }
+    ctx.stroke();
+
+    /* trees */
+    let done = 0;
+    for (const t of trees) {
+      if (front > t.x) done++;
+      if (t.x < m0 || t.x > m1 + 6) continue;
+      const f = smooth(-3, 4, front - t.x), cb = lerp(t.b0, t.b1, f), x = X(t.x), pts = [];
+      ctx.globalAlpha = 1; ctx.strokeStyle = pal.fg; ctx.lineWidth = Math.max(2, 0.34 * pxm); ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, Y(cb + 1.5)); ctx.stroke();
+      for (let j = 0; j <= 12; j++) { const a = Math.PI * (1 - j / 12); pts.push([x + Math.cos(a) * t.rw * pxm * (1 + 0.18 * (N1(t.sd + j * 0.9) - .5)), Y(cb + (t.h - cb) * Math.pow(Math.sin(a), 0.55) * (1 + 0.14 * (N1(t.sd + 50 + j * 0.8) - .5)))]); }
+      for (let j = 1; j <= 5; j++) pts.push([x + t.rw * pxm * (1 - 2 * j / 6), Y(cb - (1 - f) * (0.2 + 1.3 * N1(t.sd + 90 + j * 1.7)))]);
+      ctx.fillStyle = pal.fg; blob(ctx, pts); ctx.fill();
+    }
+
+    /* hedge in front of the trunks */
+    const h0 = Math.max(0, Math.floor(m0)), h1 = Math.min(M, Math.ceil(m1));
+    if (h1 > h0) {
+      const top = x => lerp(hedgeBefore(x), 1.45, smooth(-1.5, 2.5, front - x)), hh = 4.4 * vy;
+      ctx.beginPath(); ctx.moveTo(X(h0), gy); for (let x = h0; x <= h1; x += 0.5) ctx.lineTo(X(x), Y(top(x))); ctx.lineTo(X(h1), gy); ctx.closePath();
+      ctx.globalAlpha = 1; ctx.fillStyle = pal.bg; ctx.fill();
+      ctx.save(); ctx.clip(); ctx.strokeStyle = pal.fg; ctx.globalAlpha = .5; ctx.lineWidth = 1; ctx.beginPath();
+      for (let sx = -((cam % 7) + 7) - hh; sx < W + 10; sx += 7) { ctx.moveTo(sx, gy); ctx.lineTo(sx + hh * 0.6, gy - hh); }
+      ctx.stroke(); ctx.restore();
+      ctx.globalAlpha = 1; ctx.strokeStyle = pal.fg; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let x = h0; x <= h1; x += 0.5) { if (x === h0) ctx.moveTo(X(x), Y(top(x))); else ctx.lineTo(X(x), Y(top(x))); }
+      ctx.stroke();
+    }
+
+    /* the clearance line appears behind the cut */
+    ctx.font = FONT(W < 500 ? 9.5 : 11);
+    if (front > 0) {
+      ctx.strokeStyle = pal.mark; ctx.globalAlpha = 1; ctx.lineWidth = 1.3; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.moveTo(X(0), Y(5)); ctx.lineTo(X(Math.min(front, M)), Y(5)); ctx.stroke(); ctx.setLineDash([]);
+      for (let m = 12; m < Math.min(front, M) - 14; m += 56) { const x = X(m); if (x > -90 && x < W) tag(ctx, '5 m clear', x, Y(5) + 12, 1, 'left'); }
+    }
+
+    /* road, distances */
+    ctx.globalAlpha = 1; ctx.strokeStyle = pal.fg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    ctx.lineWidth = 1; ctx.fillStyle = pal.dim; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.beginPath();
+    for (let m = 0; m <= M; m += 10) { const x = X(m); if (x < -30 || x > W + 30) continue; ctx.moveTo(x, gy); ctx.lineTo(x, gy + (m % 20 ? 4 : 8)); if (m % 20 === 0) ctx.fillText(m + ' m', x, gy + 12); }
+    ctx.stroke();
+
+    /* the cut line */
+    if (front > -4 && front < M + 4) { const x = X(front); ctx.strokeStyle = pal.mark; ctx.fillStyle = pal.mark; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, gy + 6); ctx.lineTo(x, 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, 6); ctx.lineTo(x + 16, 13); ctx.lineTo(x, 20); ctx.closePath(); ctx.fill(); }
+
+    const hedge = Math.round(clamp(front, 0, M));
+    if (done !== lastT) { lastT = done; rT.textContent = done; }
+    if (hedge !== lastH) { lastH = hedge; rH.textContent = hedge; }
+  });
+})();
+
+/* ---------- fencing: pick a type and it gets built ---------- */
+(function fenceModule() {
+  const svg = $('#fenceSvg'), list = $('.fence-types'), tabs = $('#fenceTabs'); if (!svg || !list || !tabs) return;
+  const NS = 'http://www.w3.org/2000/svg', G = 272, items = $$('article', list);
+  const mk = (n, at) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; };
+  const rect = (cls, x, y, w, h, i) => mk('rect', { class: cls, x, y, width: w, height: h, style: `--i:${i}` });
+  const line = (cls, x1, y1, x2, y2, i) => mk('line', { class: cls, x1, y1, x2, y2, style: `--i:${i}` });
+  const draw = {
+    rail() { for (let i = 0, x = 40; x < 1200; x += 160, i++) rect('f-post', x - 10, G - 168, 20, 168, i * 2); [150, 98, 46].forEach((h, i) => rect('f-rail', 0, G - h, 1200, 13, i)); },
+    hitmiss() { for (let i = 0, x = 16; x < 1200; x += 66, i++) rect('f-back', x + 33, G - 196, 34, 188, i); for (let i = 0, x = 16; x < 1200; x += 66, i++) rect('f-slat', x, G - 204, 34, 196, i); for (let i = 0, x = 120; x < 1200; x += 330, i++) rect('f-post', x - 12, G - 226, 24, 226, i * 4); },
+    single() { [176, 40].forEach((h, i) => rect('f-rail', 0, G - h, 1200, 11, i)); for (let i = 0, x = 16; x < 1200; x += 58, i++) rect('f-slat', x, G - 204, 34, 196, i); for (let i = 0, x = 120; x < 1200; x += 330, i++) rect('f-post', x - 12, G - 226, 24, 226, i * 4); },
+    garden() {
+      for (let i = 0, x = 0; x < 1200; x += 31, i++) { if (x > 505 && x < 700) continue; rect('f-slat', x, G - 196, 29, 174, i); }
+      rect('f-rail', 0, G - 206, 524, 10, 0); rect('f-rail', 713, G - 206, 487, 10, 1); rect('f-rail', 0, G - 22, 524, 22, 1); rect('f-rail', 713, G - 22, 487, 22, 2);
+      rect('f-post', 524, G - 222, 22, 222, 16); rect('f-post', 691, G - 222, 22, 222, 22);
+      mk('path', { class: 'f-o', d: `M552 ${G - 190}H685V${G - 12}H552ZM552 ${G - 12}L685 ${G - 190}` }); mk('circle', { class: 'f-o', cx: 670, cy: G - 104, r: 5 });
+    },
+    stock() { for (let i = 0, x = 60; x < 1200; x += 180, i++) rect('f-post', x - 8, G - 132, 16, 132, i * 3); for (let i = 0, x = 12; x < 1200; x += 30, i++) line('f-stay', x, G - 112, x, G - 14, i); [14, 26, 40, 56, 74, 94, 112].forEach((h, i) => line('f-wire', 0, G - h, 1200, G - h, i)); },
+    deer() { for (let i = 0, x = 90; x < 1200; x += 250, i++) rect('f-post', x - 10, G - 250, 20, 250, i * 4); for (let i = 0, x = 12; x < 1200; x += 30, i++) line('f-stay', x, G - 232, x, G - 12, i); [12, 22, 33, 45, 58, 73, 90, 109, 130, 153, 178, 205, 232].forEach((h, i) => line('f-wire', 0, G - h, 1200, G - h, i)); }
+  };
+  let cur = -1;
+  const select = (i, focus) => {
+    if (i === cur) return; cur = i;
+    items.forEach((it, j) => it.classList.toggle('on', j === i));
+    btns.forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    svg.replaceChildren(); draw[items[i].dataset.type]();
+    if (focus) btns[i].focus();
+  };
+  const btns = items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'ftab-' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1; b.textContent = $('h3', it).textContent;
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select((i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length, true); } });
+    it.setAttribute('role', 'tabpanel'); it.setAttribute('aria-labelledby', b.id);
+    tabs.appendChild(b); return b;
+  });
+  items[0].classList.add('on'); btns[0].tabIndex = 0;
+  const fio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fio.disconnect(); if (cur < 0) select(0); } }, { threshold: .25 });
+  fio.observe(svg);
+})();
+
+/* ---------- the process hangs on a rope that pays out as you scroll ---------- */
+(function ropeModule() {
+  const g = $('.proc-g'), svg = $('#rope'), lis = $$('.proc-l li'); if (!g || !svg) return;
+  const RX = y => 22 + 8 * Math.sin(y / 54);
+  let H = 0, ys = [], clip = null, cb = null, knots = [];
+  function build() {
+    const h = g.clientHeight; if (!h || h === H) return; H = h;
+    ys = lis.map(li => li.offsetTop + 16);
+    let d = `M${RX(0).toFixed(1)} 0`; for (let y = 6; y <= H; y += 6) d += `L${RX(y).toFixed(1)} ${y}`;
+    svg.setAttribute('viewBox', `0 0 44 ${H}`); svg.setAttribute('width', '44'); svg.setAttribute('height', String(H));
+    svg.innerHTML = `<defs><clipPath id="ropeClip"><rect x="-10" y="-10" width="64" height="10"/></clipPath></defs><path class="r0" d="${d}"/><g clip-path="url(#ropeClip)"><path class="r1" d="${d}"/><path class="r2" d="${d}"/></g>` +
+      ys.map((y, i) => `<g class="knot"><circle cx="${RX(y).toFixed(1)}" cy="${y}" r="12"/><text x="${RX(y).toFixed(1)}" y="${y + 4.5}" text-anchor="middle">${i + 1}</text></g>`).join('') + `<rect class="cb" x="-7" y="-11" width="14" height="22" rx="7"/>`;
+    clip = $('clipPath rect', svg); cb = $('.cb', svg); knots = $$('.knot', svg);
+  }
+  new ResizeObserver(build).observe(g); build();
+  mod(g, () => {
+    if (!H || !clip) return;
+    const p = RM ? 1 : clamp((VH * 0.62 - g.getBoundingClientRect().top) / H), y = p * H;
+    clip.setAttribute('height', (y + 10).toFixed(1));
+    cb.setAttribute('transform', `translate(${RX(y).toFixed(1)} ${y.toFixed(1)})`);
+    ys.forEach((ky, i) => { const on = ky <= y + 2; if (lis[i]._on !== on) { lis[i]._on = on; lis[i].classList.toggle('on', on); knots[i].classList.toggle('on', on); } });
+  });
+})();
+
+/* ---------- the phone number: a kerf travels through the digits ---------- */
+(function telModule() {
+  const a = $('#tel'); if (!a) return;
+  const l = $('.fit-l', a), txt = l.textContent; l.textContent = '';
+  const cs = Array.from(txt, ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; l.appendChild(s); return s; });
+  if (RM) return;
+  let px = null;
+  if (FINE) { a.addEventListener('pointermove', e => { px = e.clientX; }); a.addEventListener('pointerleave', () => { px = null; }); }
+  mod(a, () => {
+    const r = l.getBoundingClientRect(), fs = parseFloat(getComputedStyle(l).fontSize) || 60;
+    const target = px !== null ? px : r.left + r.width * (1.3 - clamp((VH - r.top) / (VH + r.height)) * 1.6);
+    cs.forEach(s => { const b = s.getBoundingClientRect(), d = (b.left + b.width / 2 - target) / (fs * 0.6), w = Math.round(900 - 640 * Math.exp(-d * d)); if (s._w !== w) { s._w = w; s.style.fontVariationSettings = w >= 896 ? '' : `"wght" ${w}`; } });
+  });
+})();
+
+/* ---------- photo strip: sideways scroller, drift inside each frame, full-screen viewer ---------- */
+(function gallery() {
+  const strip = $('#strip'), sec = $('#gallery'); if (!strip) return;
+  const count = $('#shotCount'), fill = $('#stripFill'), lb = $('#lb'), stage = $('#lbStage'), cap = $('#lbCap'), lbc = $('#lbCount');
+  let list = $$('.shot', strip), cur = 0, at = -1, queued = false, lastFocus = null, hideT = 0, sx = null;
+  const centre = fig => fig.offsetLeft + fig.offsetWidth / 2;
+  function update() {
+    const vw = strip.clientWidth, sl = strip.scrollLeft, max = Math.max(1, strip.scrollWidth - vw), c = sl + vw / 2;
+    let best = 0, bd = 1e9;
+    list.forEach((fig, i) => {
+      const d = centre(fig) - c;
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+      const m = $('.shot-m', fig); if (m && !RM) m.style.setProperty('--px', (clamp(d / vw, -1.2, 1.2) * -5.5).toFixed(2) + '%');
+    });
+    cur = best; count.textContent = (best + 1) + ' / ' + list.length; fill.style.transform = `scaleX(${clamp(sl / max).toFixed(4)})`;
+  }
+  const go = (i, instant) => { const fig = list[clamp(i, 0, list.length - 1)]; if (fig) strip.scrollTo({ left: centre(fig) - strip.clientWidth / 2, behavior: (instant || RM) ? 'auto' : 'smooth' }); };
+  /* each frame takes the shape of its photo once the photo has loaded */
+  const shape = (fig, w, h) => { if (!w || !h) return; const ar = w / h; fig._ar = ar; fig.classList.toggle('land', ar >= 1.15); fig.classList.toggle('sq', ar > 0.87 && ar < 1.15); update(); };
+  list.forEach(fig => {
+    const im = $('img', fig), v = $('video', fig);
+    if (im) {
+      const ok = () => shape(fig, im.naturalWidth, im.naturalHeight);
+      im.addEventListener('load', ok); if (im.complete && im.naturalWidth) ok();
+      im.addEventListener('error', () => { fig.remove(); list = $$('.shot', strip); update(); });
+    }
+    if (v) {
+      v.addEventListener('loadedmetadata', () => shape(fig, v.videoWidth, v.videoHeight));
+      new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting && !RM) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); } }, { threshold: .35 }).observe(v);
+    }
+    $('.shot-b', fig).addEventListener('click', () => openAt(list.indexOf(fig)));
+  });
+  strip.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } }, { passive: true });
+  $('#shotPrev').addEventListener('click', () => go(cur - 1));
+  $('#shotNext').addEventListener('click', () => go(cur + 1));
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); strip.classList.add('in'); } }, { threshold: .2 }).observe(strip);
+  mod(sec, () => { if (RM) return; const r = sec.getBoundingClientRect(); strip.style.setProperty('--py', ((clamp((VH - r.top) / (VH + r.height)) - .5) * -6.5).toFixed(2) + '%'); });
+  addEventListener('resize', update); update();
+
+  /* viewer: the photo grows out of its frame */
+  const fitRect = ar => { const pad = VW < 700 ? 10 : 48, top = 62, bot = 96, W = VW - pad * 2, H = VH - top - bot; let w = W, h = w / ar; if (h > H) { h = H; w = h * ar; } return { left: (VW - w) / 2, top: top + (H - h) / 2, width: w, height: h }; };
+  const px = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  function show(i, from) {
+    at = (i + list.length) % list.length;
+    const fig = list[at], im0 = $('img', fig); stage.textContent = '';
+    cap.textContent = fig.dataset.cap || ''; lbc.textContent = (at + 1) + ' / ' + list.length;
+    if (fig.dataset.yt) {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + fig.dataset.yt + '?rel=0&autoplay=1&playsinline=1'; f.title = fig.dataset.cap || 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      Object.assign(f.style, px(fitRect(16 / 9))); stage.appendChild(f); return;
+    }
+    const im = document.createElement('img'), to = fitRect(fig._ar || 0.8);
+    im.alt = im0 ? im0.alt : ''; im.draggable = false; im.src = im0 ? (im0.currentSrc || im0.src) : '';
+    Object.assign(im.style, px(to)); stage.appendChild(im);
+    if (RM || !im.animate) return;
+    if (from) im.animate([px(from), px(to)], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    else im.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
+  }
+  function openAt(i) {
+    if (i < 0) return; clearTimeout(hideT); lastFocus = document.activeElement;
+    lb.hidden = false; root.style.overflow = 'hidden'; void lb.offsetWidth; lb.classList.add('open');
+    show(i, $('.shot-b', list[i]).getBoundingClientRect()); $('#lbClose').focus({ preventScroll: true });
+  }
+  function close() {
+    if (lb.hidden) return; lb.classList.remove('open'); root.style.overflow = '';
+    const i = at; at = -1; hideT = setTimeout(() => { lb.hidden = true; stage.textContent = ''; }, 240);
+    if (i >= 0) go(i, true); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $('#lbClose').addEventListener('click', close);
+  $('#lbPrev').addEventListener('click', () => show(at - 1));
+  $('#lbNext').addEventListener('click', () => show(at + 1));
+  stage.addEventListener('click', e => { if (e.target === stage) close(); });
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 48) show(at + (dx < 0 ? 1 : -1)); });
+  addEventListener('keydown', e => { if (lb.hidden || at < 0) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(at + 1); else if (e.key === 'ArrowLeft') show(at - 1); });
+  addEventListener('resize', () => { if (!lb.hidden && at >= 0) show(at); });
+})();
+
+/* ---------- menu ---------- */
+(function menuModule() {
+  const menu = $('#menu'), mb = $('#menuBtn'), mx = $('.menu-x'); if (!menu || !mb) return;
+  menu.hidden = false;
+  const set = o => {
+    menuOpen = o; menu.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); root.style.overflow = o ? 'hidden' : '';
+    if (o) { hd.classList.remove('is-up'); setTimeout(() => mx.focus({ preventScroll: true }), 80); } else mb.focus({ preventScroll: true });
+  };
+  mb.addEventListener('click', () => set(true));
+  mx.addEventListener('click', () => set(false));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) set(false); });
+})();
+
+/* ---------- enquiry form: composes a message, never claims to send it ---------- */
+(function formModule() {
+  const form = $('#quote'); if (!form) return;
+  const val = id => $('#' + id).value.trim();
+  const out = $('#q-out'), ta = $('#q-text'), mail = $('#q-mail'), copy = $('#q-copy'), status = $('#q-status');
+  const err = (id, msg) => { const e = $('#' + id + '-err'), f = $('#' + id); e.textContent = msg; e.hidden = !msg; if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); return !msg; };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = val('q-name'), contact = val('q-contact'), where = val('q-where'), msg = val('q-msg'), jobs = $$('input[name=job]:checked', form).map(i => i.value);
+    const ok1 = err('q-name', name ? '' : 'Add your name so we know who to ask for.');
+    const ok2 = err('q-contact', contact ? '' : 'Add a phone number or email so we can reply.');
+    if (!ok1 || !ok2) { $(ok1 ? '#q-contact' : '#q-name').focus(); return; }
+    const lines = ['Hello Robin,', '', "I'd like a quote for some work.", '', 'Name: ' + name, 'Contact: ' + contact];
+    if (where) lines.push('Where: ' + where);
+    if (jobs.length) lines.push('Work: ' + jobs.join(', '));
+    if (msg) lines.push('', msg);
+    const text = lines.join('\n');
+    ta.value = text;
+    mail.href = 'mailto:rhtreecontractors@gmail.com?subject=' + encodeURIComponent('Quote request from ' + name) + '&body=' + encodeURIComponent(text);
+    status.textContent = 'Nothing has been sent yet. Copy the message or open it in your email app, or call 07708 366650.';
+    copy.textContent = 'Copy message';
+    out.hidden = false; ta.focus({ preventScroll: true }); out.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+  });
+  copy.addEventListener('click', () => {
+    const fail = () => { ta.focus(); ta.select(); status.textContent = 'Copying is blocked here. The message is selected, so copy it by hand.'; };
+    try { navigator.clipboard.writeText(ta.value).then(() => { copy.textContent = 'Copied'; status.textContent = 'Copied. Paste it into an email or text to 07708 366650.'; }, fail); } catch (x) { fail(); }
+  });
+})();
+
+/* ---------- start ---------- */
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe(document.body);
+const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+Promise.race([fontsReady, new Promise(r => setTimeout(r, 1600))]).then(() => { fitAll(); marqueeSetup(); measure(); intro(); });
+fontsReady.then(() => setTimeout(() => { fitAll(); marqueeSetup(); measure(); }, 1500));
+let lastY = scrollY, t0 = performance.now();
+function frame(now) {
+  const dt = Math.min(64, now - t0); t0 = now;
+  const y = scrollY; vel = lerp(vel, y - lastY, .2); if (Math.abs(vel) < .01) vel = 0; lastY = y;
+  globalTick(); readPal();
+  for (const m of mods) if (m.on) m.fn(now, dt);
+  requestAnimationFrame(frame);
+}
+measure(); marqueeSetup();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
