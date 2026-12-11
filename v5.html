@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RH Tree Contractors</title>
+<link rel="icon" href="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e8ae1f13fb494dfef2c2db_output.png">
+<!-- Instagram gallery: put the Behold feed ID between the quotes below. Left empty, the gallery shows the starter photos. -->
+<meta name="instagram-feed" content="">
+<meta name="description" content="Tree surgeons in Inverness covering the Highlands. Felling, dismantling, pruning, hedges, clearance and fencing. NPTC qualified, insured to £10 million.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Plan: the page is a climb down one tree. Four zones (sky, canopy, stem, ground) recolour everything as you descend, and each zone is the inverse of its neighbour. One variable family: tall condensed Archivo stands like trunks, wide Archivo carries the notes. A 45 degree felling notch is the only shape motif. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#E3E8E2}@property --fg{syntax:'<color>';inherits:true;initial-value:#12332A}@property --dim{syntax:'<color>';inherits:true;initial-value:#4C6158}@property --mark{syntax:'<color>';inherits:true;initial-value:#187A3A}@property --cta{syntax:'<color>';inherits:true;initial-value:#187A3A}@property --ink{syntax:'<color>';inherits:true;initial-value:#F4F8F1}@property --card{syntax:'<color>';inherits:true;initial-value:#EEF2EC}@property --line{syntax:'<color>';inherits:true;initial-value:rgba(18,51,42,.2)}
+:root{--mist:#E3E8E2;--pine:#12332A;--sap:#E6CF9F;--peat:#2E2117;--leaf:#86D95A;--fern:#187A3A;--bg:var(--mist);--fg:var(--pine);--dim:#4C6158;--mark:var(--fern);--cta:var(--fern);--ink:#F4F8F1;--card:#EEF2EC;--line:rgba(18,51,42,.2);--f:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;--gut:16px;color-scheme:light;transition:--bg .9s ease,--fg .9s ease,--dim .9s ease,--mark .9s ease,--cta .9s ease,--ink .9s ease,--card .9s ease,--line .9s ease}
+:root[data-zone="canopy"]{--bg:var(--pine);--fg:var(--mist);--dim:#A9BDB0;--mark:var(--leaf);--cta:var(--leaf);--ink:var(--pine);--card:#1A4335;--line:rgba(227,232,226,.22)}
+:root[data-zone="stem"]{--bg:var(--sap);--fg:var(--peat);--dim:#5F4B30;--mark:var(--fern);--cta:var(--fern);--ink:#F4F8F1;--card:#F0DFB8;--line:rgba(46,33,23,.24)}
+:root[data-zone="ground"]{--bg:var(--peat);--fg:var(--sap);--dim:#B5A27F;--mark:var(--leaf);--cta:var(--leaf);--ink:var(--pine);--card:#3A2B1E;--line:rgba(230,207,159,.22)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}fieldset{border:0;min-width:0}ul,ol{list-style:none}a{color:inherit}button,input,textarea{font:inherit;color:inherit}canvas,svg{display:block;max-width:100%}[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gut),1240px);margin-inline:auto}
+.sec{padding:clamp(76px,12vw,170px) 0}
+.h{font-family:var(--f);font-stretch:62%;font-weight:800;font-size:clamp(50px,13.4vw,132px);line-height:.86;letter-spacing:-.008em;text-transform:uppercase;text-wrap:balance}.h .ln{display:block}
+.note{font:600 12px/1.4 var(--f);font-stretch:118%;letter-spacing:.012em;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px 0 20px;border:0;background:var(--cta);color:var(--ink);font:700 14px/1 var(--f);font-stretch:112%;letter-spacing:.01em;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+.btn.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg);clip-path:none}.btn.line:focus-visible{outline-color:var(--mark);outline-offset:3px}
+@media (min-width:900px){:root{--gut:72px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<style>
+.veil{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--pine);pointer-events:none;animation:veil .85s cubic-bezier(.76,0,.24,1) .8s both}
+.veil svg{width:min(34vw,150px);height:auto;fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;transform:rotate(-90deg);animation:veilOut .4s ease .7s both}
+.veil circle{stroke-dasharray:1;stroke-dashoffset:1;animation:veilRing .7s cubic-bezier(.3,.7,.2,1) both}.veil circle:nth-child(2){animation-delay:.08s}.veil circle:nth-child(3){animation-delay:.16s}.veil circle:nth-child(4){animation-delay:.24s}.veil circle:nth-child(5){animation-delay:.32s}
+@keyframes veilRing{to{stroke-dashoffset:0}}@keyframes veilOut{to{opacity:0;transform:rotate(-90deg) scale(.86)}}
+@keyframes veil{from{clip-path:polygon(0 0,100% 0,100% 100%,0 135%)}to{clip-path:polygon(0 0,100% 0,100% -35%,0 0)}}
+#fit .fit-l{animation:rise .95s cubic-bezier(.2,.8,.2,1) 1.2s both}#fit .fit-l:nth-child(2){animation-delay:1.3s}#fit .fit-l:nth-child(3){animation-delay:1.4s}
+@keyframes rise{from{clip-path:inset(0 0 100% 0);transform:translateY(34%)}to{clip-path:inset(-12% -3% -12% -3%);transform:none}}
+body::after{content:"";position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .8 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .25s}.has-cur .cur{opacity:1}
+.cur i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--mark);transition:opacity .25s}.cur.on i{opacity:.24}
+.cur b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:700 11px/1 var(--f);font-stretch:112%;color:var(--ink);opacity:0;transition:opacity .2s}.cur.txt b{opacity:1}
+@media (hover:hover) and (pointer:fine){.strip{cursor:grab}.strip.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.strip.drag .shot-b{pointer-events:none}}
+</style>
+<div class="veil" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" pathLength="1"/><circle cx="60" cy="60" r="43" pathLength="1"/><circle cx="60" cy="60" r="32" pathLength="1"/><circle cx="60" cy="60" r="21" pathLength="1"/><circle cx="60" cy="60" r="10" pathLength="1"/></svg></div>
+
+<style>
+.hd{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;pointer-events:none;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.hd.is-up{transform:translateY(-130%)}
+.hd>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:5px 15px;background:var(--bg);border:1px solid var(--line);border-radius:999px;text-decoration:none;cursor:pointer;font:600 12px/1 var(--f);font-stretch:118%}
+.logo{padding-left:6px;font:800 15px/.9 var(--f);font-stretch:62%;letter-spacing:.02em;text-transform:uppercase}
+.logo svg{width:32px;height:32px;flex:none}
+.logo{padding:4px 12px;background:#F4F7F2;border-color:rgba(18,51,42,.2);color:#12332A}
+.logo-img{display:block;height:36px;width:auto;max-width:42vw;object-fit:contain}
+.logo-fb{display:none;align-items:center;gap:9px}
+.logo.no-img{padding-left:6px}.logo.no-img .logo-img{display:none}.logo.no-img .logo-fb{display:flex}
+.hd-nav,.hd-num{display:none}
+.hd-call{min-height:44px;padding:0 18px 0 14px;font-size:13px}
+.hd-r{display:flex;align-items:center;gap:8px}
+.alt{position:fixed;left:12px;bottom:12px;z-index:55;display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 14px 6px 12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;font:600 12px/1 var(--f);font-stretch:118%;font-variant-numeric:tabular-nums}
+.alt-rail{position:relative;width:3px;height:24px;border-radius:3px;background:var(--line);overflow:hidden}
+.alt-rail i{position:absolute;inset:0;background:var(--mark);transform:scaleY(0);transform-origin:50% 0}
+.dock-call{position:fixed;right:12px;bottom:12px;z-index:55;min-height:44px;padding:0 20px 0 16px;font-size:13px}
+.alt,.dock-call{transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1)}
+@media (max-width:899px){.at-top .alt,.at-top .dock-call{opacity:0;transform:translateY(24px);pointer-events:none}}
+.menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:84px 16px 28px;overflow:auto;background:var(--leaf);color:var(--pine);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.menu[hidden]{display:none}
+.menu.open{clip-path:inset(0);visibility:visible;transition-delay:0s}
+.menu nav{display:grid}
+.menu nav a{text-decoration:none;font:800 clamp(52px,15.5vw,120px)/.9 var(--f);font-stretch:62%;text-transform:uppercase;transform:translateY(34px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;transition-delay:calc(var(--i)*55ms + 180ms)}
+.menu.open nav a{transform:none;opacity:1}
+.menu-ft{display:grid;gap:6px;font-weight:600;font-size:18px}
+.menu-x{position:absolute;right:12px;top:10px;min-height:44px;padding:5px 16px;border:1.5px solid var(--pine);border-radius:999px;background:transparent;font:600 12px/1 var(--f);font-stretch:118%;cursor:pointer}
+.menu :focus-visible{outline-color:var(--pine)}
+@media (min-width:900px){
+.hd{padding:16px 20px}
+.hd-nav{display:inline-flex;gap:2px;padding:4px}
+.hd-nav a{padding:11px 14px;border-radius:999px;text-decoration:none;transition:background-color .25s,color .25s}
+.hd-nav a:hover{background:var(--fg);color:var(--bg)}
+.hd-call{padding:0 22px 0 18px}.hd-num{display:inline}
+.hd-menu,.dock-call{display:none}
+.alt{left:18px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:12px;padding:16px 8px}
+.alt-rail{height:min(34vh,300px)}
+.alt b{writing-mode:vertical-rl}
+}
+</style>
+<header class="hd" id="hd">
+  <a class="chip logo" href="#top" aria-label="RH Tree Contractors, back to top">
+    <img class="logo-img" src="https://cdn.prod.website-files.com/64ad5239ac47ec97bc598585/65e8ae1f13fb494dfef2c2db_output.png" alt="" onerror="this.parentNode.classList.add('no-img')">
+    <span class="logo-fb"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="19" cy="21" r="11.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18.5" cy="21.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18.5" cy="21.5" r="1.9" fill="var(--mark)"/></svg>
+<span>RH Tree<br>Contractors</span></span>
+  </a>
+  <nav class="chip hd-nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#fencing">Fencing</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="hd-r">
+    <a class="btn hd-call" href="tel:+447708366650" aria-label="Call 07708 366650">Call<span class="hd-num">&nbsp;07708 366650</span></a>
+    <button class="chip hd-menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <button class="menu-x" type="button">Close</button>
+  <nav aria-label="Menu">
+    <a href="#services" style="--i:0">Services</a>
+    <a href="#work" style="--i:1">Work</a>
+    <a href="#fencing" style="--i:2">Fencing</a>
+    <a href="#reviews" style="--i:3">Reviews</a>
+    <a href="#areas" style="--i:4">Areas</a>
+    <a href="#contact" style="--i:5">Contact</a>
+  </nav>
+  <p class="menu-ft"><a href="tel:+447708366650">07708 366650</a><a href="mailto:rhtreecontractors@gmail.com">rhtreecontractors@gmail.com</a></p>
+</div>
+<div class="alt" aria-hidden="true"><span class="alt-rail"><i id="altf"></i></span><b id="altz">Crown</b></div>
+<a class="btn dock-call" href="tel:+447708366650">Call 07708 366650</a>
+
+<main id="top">
+
+<style>
+.descent{position:relative}
+.stage{position:sticky;top:0;z-index:3;height:46vh;height:clamp(290px,46svh,520px);background:var(--bg)}
+.stage::after{content:"";position:absolute;inset:100% 0 auto;height:24px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+.stage canvas{width:100%;height:100%}
+.steps{position:relative;z-index:1;width:min(100% - 2*var(--gut),1240px);margin-inline:auto}
+.step{min-height:58vh;min-height:58svh;padding:34px 0 70px}
+.step-hero{min-height:0;padding-top:28px}
+.fit{container-type:inline-size;margin-bottom:22px;font-family:var(--f);font-stretch:62%;font-weight:800;line-height:.8;letter-spacing:-.012em;text-transform:uppercase}
+.fit-l{display:block;width:max-content;white-space:nowrap;font-size:calc(92vw / var(--k));font-size:calc(100cqi / var(--k))}
+.lede{max-width:33ch;font-size:19px;line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hint{display:flex;align-items:center;gap:8px;margin-top:30px}
+.hint span{display:inline-block;animation:bob 1.7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.step-h{font-size:clamp(46px,12.8vw,100px);margin:12px 0 18px}
+.step>p:not(.note){max-width:37ch}
+.step>p+.note{margin-top:16px}
+@media (min-width:900px){
+.descent{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+.stage{grid-area:1/2;align-self:start;height:100vh;height:100svh;background:transparent}
+.stage::after{display:none}
+.steps{grid-area:1/1;width:auto;margin:0;padding:0 28px 0 max(var(--gut),calc((100vw - 1240px)/2))}
+.step{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 90px}
+.lede{font-size:21px}
+}
+</style>
+<section class="descent" id="descent" data-zone="sky">
+  <div class="stage" id="stage"><canvas id="tree" role="img" aria-label="Drawing of a tall tree. As you scroll it is pruned, taken apart in sections, felled and cut into logs."></canvas></div>
+  <div class="steps">
+    <div class="step step-hero">
+      <h1 class="fit" id="fit" aria-label="Tree surgeons for the Highlands"><span class="fit-l" style="--k:1.72" aria-hidden="true">Tree</span><span class="fit-l" style="--k:3.7" aria-hidden="true">Surgeons</span><span class="fit-l" style="--k:7.05" aria-hidden="true">for the Highlands</span></h1>
+      <p class="lede">Robin Howie and his team fell, dismantle and prune trees from Nairn to Skye, and tidy up properly afterwards. Based in Inverness. NPTC qualified. Insured to £10 million.</p>
+      <div class="cta"><a class="btn" href="#contact">Get a free quote</a><a class="btn line" href="tel:+447708366650">Call 07708 366650</a></div>
+      <p class="note hint"><span aria-hidden="true">↓</span> Scroll to bring this tree down</p>
+    </div>
+    <article class="step" data-step="1">
+      <p class="note">How a tree comes down, stage 1 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Take only</span><span class="ln">what needs</span><span class="ln">to go</span></h2>
+      <p>Most trees don't need felling. Crown reduction, thinning and lifting take out dangerous or overhanging limbs and let the light back in. We work to BS3998:2010, which means no lopping and no topping.</p>
+      <p class="note">Crown reduction, crown lifting, thinning, siding out, deadwooding</p>
+    </article>
+    <article class="step" data-step="2">
+      <p class="note">Stage 2 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Tight spot?</span><span class="ln">Down in</span><span class="ln">pieces</span></h2>
+      <p>Where there's a house, a road or a greenhouse underneath, a climber on rope and harness takes the tree apart from the top. Each section is lowered to the ground on a line.</p>
+      <p class="note">Sectional dismantling by qualified climbers</p>
+    </article>
+    <article class="step" data-step="3">
+      <p class="note">Stage 3 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Room to fall?</span><span class="ln">One clean</span><span class="ln">cut</span></h2>
+      <p>With enough space, the stem is felled from the ground. A wedge cut sets the direction. A rope set high in the tree, pulled by hand or by winch, keeps the fall on line.</p>
+      <p class="note">Felling with wedge cuts, pull lines and winches</p>
+    </article>
+    <article class="step" data-step="4">
+      <p class="note">Stage 4 of 4</p>
+      <h2 class="h step-h" data-grow><span class="ln">Then the</span><span class="ln">tidy-up</span></h2>
+      <p>Logs are cut to a sensible size and the mulch is piled neatly. We can turn the timber into firewood on site, ready to season and burn. Whether the stump stays is up to you.</p>
+      <p class="note">Firewood processing, stump removal</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.band{display:grid;gap:clamp(2px,1vw,12px);padding:clamp(44px,7vw,100px) 0 0}
+.mq{overflow:hidden;white-space:nowrap}
+.mq-t{display:inline-flex;align-items:center;gap:.32em;padding-right:.32em;font:800 clamp(54px,11vw,150px)/1 var(--f);font-stretch:62%;text-transform:uppercase;will-change:transform}
+.mq-t i{flex:none;width:.32em;height:.32em;border-radius:50%;border:.07em solid var(--mark)}
+.mq-o .mq-t{font-weight:700;font-stretch:100%;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+</style>
+<section class="band" data-zone="canopy" aria-label="Qualifications, insurance and the sectors we work in">
+  <div class="mq" data-dir="-1"><div class="mq-t"><span>NPTC City &amp; Guilds qualified</span><i></i><span>Work to BS3998:2010</span><i></i><span>£10 million liability insurance</span><i></i><span>Licensed waste carrier</span><i></i></div></div>
+  <div class="mq mq-o" data-dir="1"><div class="mq-t"><span>Domestic</span><i></i><span>Commercial</span><i></i><span>Utilities</span><i></i><span>Forestry</span><i></i></div></div>
+</section>
+
+<style>
+.stmt{max-width:26ch;font:600 clamp(31px,5.6vw,76px)/1.03 var(--f);font-stretch:68%;letter-spacing:-.012em}
+.about-g{display:grid;gap:22px;margin-top:clamp(30px,5vw,64px)}
+.about-g p{max-width:44ch;color:var(--dim)}
+@media (min-width:900px){.about-g{grid-template-columns:1fr 1fr;gap:64px}}
+</style>
+<section class="sec about" data-zone="canopy">
+  <div class="wrap">
+    <p class="stmt" data-ink>RH Tree Contractors is a team of five led by Robin Howie, based in Inverness. Ten years of experience and more than 100 finished jobs for homeowners, businesses, utilities and forestry.</p>
+    <div class="about-g">
+      <p>Everyone on the team holds NPTC City &amp; Guilds certificates. The work follows BS3998:2010, the British Standard for tree work.</p>
+      <p>We're insured for public liability, employers' liability and professional indemnity, and hold a waste carrier's licence. Ask and we'll send the certificates, including the £10 million liability one.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svcs{padding-top:0}
+.svc-list{margin-top:clamp(34px,6vw,72px);border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px 14px;padding:22px 0 24px;border-top:1px solid var(--line)}
+.svc-t{grid-area:1/1;font:800 clamp(36px,9.6vw,84px)/.9 var(--f);font-stretch:62%;letter-spacing:-.005em;text-transform:uppercase;transition:transform .6s cubic-bezie
